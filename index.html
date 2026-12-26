@@ -92,6 +92,10 @@
   .video-card.wide video { aspect-ratio: 16 / 9; max-height: 300px; }
   .video-card p { margin: 12px 0 4px 0; font-size: 17px; }
   .video-card.feature { border-color: #D9A441; border-width: 3px; }
+  .video-card video { background: #5C3A2E; }
+  .video-load { display: block; width: 100%; min-height: 120px; padding: 28px 16px; background: #1F3A5F; color: #FFF8EE; border: none; border-radius: 12px; font-size: 18px; line-height: 1.5; cursor: pointer; }
+  .video-load span { display: block; font-size: 16px; margin-top: 6px; color: #F7C8C8; }
+  .data-note { font-size: 16px; color: #1F3A5F; }
   .love-note { background: #FFFDF7; border: 2px solid #F7C8C8; border-radius: 18px; padding: 22px 18px; text-align: center; }
   .love-note p { text-align: center; }
   .hug-area { position: relative; text-align: center; padding: 8px 0 0 0; min-height: 90px; }
@@ -121,15 +125,16 @@
     <h1>Happy Birthday, Adonisa</h1>
     <div class="rule"></div>
     <p class="hero-sub">A little gift, made just for you</p>
-    <figure class="glint"><img class="photo tall hero-photo" src="https://fra.cloud.appwrite.io/v1/storage/buckets/adonisa-media/files/fmy4qb285205406706j6o3321655q/preview?project=6b2fd8f700288f017a0a&width=900&quality=75" alt="Adonisa in a white dress" loading="eager"><figcaption>Adonisa, in white</figcaption></figure>
-    <p>Tap play below, and she says hello.</p>
-<div class="video-card feature"><video src="https://fra.cloud.appwrite.io/v1/storage/buckets/adonisa-media/files/fmy4qe7qs5f305g0t6d43431n435y/view?project=6b2fd8f700288f017a0a" controls preload="metadata" playsinline data-poster="4" data-start="0" muted autoplay loop></video><p>Adonisa says hello, a selfie greeting</p></div>
+    <figure class="glint"><img class="photo tall hero-photo" src="https://fra.cloud.appwrite.io/v1/storage/buckets/adonisa-media/files/fmy4qb285205406706j6o3321655q/preview?project=6b2fd8f700288f017a0a&width=900&quality=75" alt="Adonisa smiling" loading="eager"><figcaption>Adonisa</figcaption></figure>
+    <p>Tap to load below, and she says hello.</p>
+    <p class="data-note">Videos here load only when you tap them, to save your data.</p>
+<div class="video-card feature"><button class="video-load" type="button">Tap to load this video<span>0:11 long, 1.4 MB</span></button><video style="display:none" data-src="https://fra.cloud.appwrite.io/v1/storage/buckets/adonisa-media/files/fmy4qe7qs5f305g0t6d43431n435y/view?project=6b2fd8f700288f017a0a" controls preload="none" playsinline data-poster="4" data-start="0"></video><p>Adonisa says hello, a selfie greeting</p></div>
   </section>
 
   <section id="cake" class="fade">
     <h2>Make a wish</h2>
     <div class="rule"></div>
-    <figure><img class="photo ankara" src="https://fra.cloud.appwrite.io/v1/storage/buckets/adonisa-media/files/fmy4qbbxj6x3d59552m062d2l241m/preview?project=6b2fd8f700288f017a0a&width=900&quality=75" alt="Adonisa in an Ankara dress" loading="lazy"><figcaption>Adonisa, in Ankara</figcaption></figure>
+    <figure><img class="photo ankara" src="https://fra.cloud.appwrite.io/v1/storage/buckets/adonisa-media/files/fmy4qbbxj6x3d59552m062d2l241m/preview?project=6b2fd8f700288f017a0a&width=900&quality=75" alt="Adonisa smiling" loading="lazy"><figcaption>Adonisa, glowing</figcaption></figure>
     <div class="cake-wrap">
       <div class="sprinkles" id="sprinkles"></div>
       <div class="candles" id="candles">
@@ -162,16 +167,16 @@
     <div class="rule"></div>
     <p>Laughing in a garden, walking in the sun, just being herself.</p>
     <figure><img class="photo square" src="https://fra.cloud.appwrite.io/v1/storage/buckets/adonisa-media/files/fmy4qbfhf056h3d444w4q000w1i5l/preview?project=6b2fd8f700288f017a0a&width=900&quality=75" alt="Adonisa laughing in a garden" loading="lazy"><figcaption>A laugh in the garden</figcaption></figure>
-<div class="video-card "><video src="https://fra.cloud.appwrite.io/v1/storage/buckets/adonisa-media/files/fmy4qe9i21e5z0d2c412m3y42146m/view?project=6b2fd8f700288f017a0a" controls preload="metadata" playsinline data-poster="15" data-start="0" muted></video><p>A walk in a floral dress, smiling at the camera</p></div><div class="video-card "><video src="https://fra.cloud.appwrite.io/v1/storage/buckets/adonisa-media/files/fmy4rt0215e0d0t6o2f3z416z1l3l/view?project=6b2fd8f700288f017a0a" controls preload="metadata" playsinline data-poster="15" data-start="0" muted></video><p>A quiet selfie, green headwrap, a big grin at the end</p></div><div class="video-card "><video src="https://fra.cloud.appwrite.io/v1/storage/buckets/adonisa-media/files/fmy4qe4mt2a1w2i671b3h0t2h4f6k/view?project=6b2fd8f700288f017a0a" controls preload="metadata" playsinline data-poster="12" data-start="0" muted></video><p>A quiet pause, chin on her hand</p></div>
+<div class="video-card "><button class="video-load" type="button">Tap to load this video<span>0:17 long, 2.7 MB</span></button><video style="display:none" data-src="https://fra.cloud.appwrite.io/v1/storage/buckets/adonisa-media/files/fmy4qe9i21e5z0d2c412m3y42146m/view?project=6b2fd8f700288f017a0a" controls preload="none" playsinline data-poster="15" data-start="0"></video><p>A walk, smiling at the camera</p></div><div class="video-card "><button class="video-load" type="button">Tap to load this video<span>0:15 long, 6.3 MB</span></button><video style="display:none" data-src="https://fra.cloud.appwrite.io/v1/storage/buckets/adonisa-media/files/fmy4rt0215e0d0t6o2f3z416z1l3l/view?project=6b2fd8f700288f017a0a" controls preload="none" playsinline data-poster="15" data-start="0"></video><p>A quiet selfie, a big grin at the end</p></div><div class="video-card "><button class="video-load" type="button">Tap to load this video<span>0:30 long, 3.4 MB</span></button><video style="display:none" data-src="https://fra.cloud.appwrite.io/v1/storage/buckets/adonisa-media/files/fmy4qe4mt2a1w2i671b3h0t2h4f6k/view?project=6b2fd8f700288f017a0a" controls preload="none" playsinline data-poster="12" data-start="0"></video><p>A quiet pause, chin on her hand</p></div>
   </section>
 
   <section id="pastry" class="fade">
     <h2>Made with love, flour and sugar</h2>
     <div class="rule"></div>
     <p>You turn flour and sugar into joy. Every cake you make carries your care, your patience, and your sweet touch. This part is for the pastry chef in you.</p>
-<div class="video-card feature"><video src="https://fra.cloud.appwrite.io/v1/storage/buckets/adonisa-media/files/fmy4qd45m3p3h21224k5o6m1i420q/view?project=6b2fd8f700288f017a0a" controls preload="metadata" playsinline data-poster="10" data-start="0" muted></video><p>A finished cake, yellow frosting and a navy piped border</p></div>
-    <div class="video-card"><video src="videos/VID-20260814-WA0008.mp4" controls preload="metadata" playsinline muted data-poster="2" data-start="0"></video><p>Chocolate drizzle, close up</p></div>
-<div class="video-card "><video src="https://fra.cloud.appwrite.io/v1/storage/buckets/adonisa-media/files/fmy4qd73h364c0q5b5x2v0w6q375f/view?project=6b2fd8f700288f017a0a" controls preload="metadata" playsinline data-poster="5" data-start="0" ></video><p>A money bouquet, made of rolled notes and red ribbon</p></div>
+<div class="video-card feature"><button class="video-load" type="button">Tap to load this video<span>0:13 long, 2.6 MB</span></button><video style="display:none" data-src="https://fra.cloud.appwrite.io/v1/storage/buckets/adonisa-media/files/fmy4qd45m3p3h21224k5o6m1i420q/view?project=6b2fd8f700288f017a0a" controls preload="none" playsinline data-poster="10" data-start="0"></video><p>A finished cake, yellow frosting and a navy piped border</p></div>
+    <div class="video-card"><button class="video-load" type="button">Tap to load this video<span>0:09 long, 1.8 MB</span></button><video style="display:none" data-src="videos/VID-20260814-WA0008.mp4" controls preload="none" playsinline data-poster="2" data-start="0"></video><p>Chocolate drizzle, close up</p></div>
+<div class="video-card "><button class="video-load" type="button">Tap to load this video<span>0:12 long, 2.4 MB</span></button><video style="display:none" data-src="https://fra.cloud.appwrite.io/v1/storage/buckets/adonisa-media/files/fmy4qd73h364c0q5b5x2v0w6q375f/view?project=6b2fd8f700288f017a0a" controls preload="none" playsinline data-poster="5" data-start="0" ></video><p>A money bouquet, made of rolled notes and red ribbon</p></div>
   </section>
 
   <section id="words" class="fade">
@@ -179,12 +184,12 @@
     <div class="rule"></div>
     <p>Four small lines, for your birthday.</p>
     <figure><img class="photo square" src="https://fra.cloud.appwrite.io/v1/storage/buckets/adonisa-media/files/fmy4qb6p62j4h6z4t3n3t0e0t2b0v/preview?project=6b2fd8f700288f017a0a&width=900&quality=75" alt="Adonisa smiling at a restaurant table" loading="lazy"><figcaption>Adonisa, smiling over lunch</figcaption></figure>
-    <div class="word-card">May this year taste as sweet as your cakes.</div>
+    <div class="word-card">May this year be as sweet as you are.</div>
     <div class="word-card">May your words find the people who need them.</div>
     <div class="word-card">May your music stay close, in every quiet hour.</div>
     <div class="word-card">May you be loved as much as you love others.</div>
-<div class="video-card feature"><video src="https://fra.cloud.appwrite.io/v1/storage/buckets/adonisa-media/files/fmy4qdpu5671e154n0w5i4a24401e/view?project=6b2fd8f700288f017a0a" controls preload="metadata" playsinline data-poster="28" data-start="0" ></video><p>Adonisa speaks to camera, and ends with a laugh</p></div>
-    <p class="note">Tap play to hear her. This one has sound.</p>
+<div class="video-card feature"><button class="video-load" type="button">Tap to load this video<span>0:33 long, 4.4 MB</span></button><video style="display:none" data-src="https://fra.cloud.appwrite.io/v1/storage/buckets/adonisa-media/files/fmy4qdpu5671e154n0w5i4a24401e/view?project=6b2fd8f700288f017a0a" controls preload="none" playsinline data-poster="28" data-start="0" ></video><p>Adonisa speaks to camera, and ends with a laugh</p></div>
+    <p class="note">Tap to load, then play to hear her. This one has sound.</p>
   </section>
 
   <section id="music" class="fade">
@@ -209,13 +214,13 @@
       <span class="sparkle" style="top: 8px; left: 12%;"></span>
       <span class="sparkle" style="top: 22px; right: 10%; animation-delay: 0.6s;"></span>
       <div class="gallery-track" id="gallery-track">
-        <div class="slide"><img src="https://fra.cloud.appwrite.io/v1/storage/buckets/adonisa-media/files/fmy4qb58z3h6d2v1k3d3c281c5y6q/preview?project=6b2fd8f700288f017a0a&width=700&quality=75" alt="Adonisa in a Dior print shirt" loading="lazy"><p>Adonisa, in a Dior print shirt</p></div>
+        <div class="slide"><img src="https://fra.cloud.appwrite.io/v1/storage/buckets/adonisa-media/files/fmy4qb58z3h6d2v1k3d3c281c5y6q/preview?project=6b2fd8f700288f017a0a&width=700&quality=75" alt="Adonisa out and about" loading="lazy"><p>Adonisa, out and about</p></div>
         <div class="slide"><img src="https://fra.cloud.appwrite.io/v1/storage/buckets/adonisa-media/files/fmy4qavll0l0p5y5m073t3a370v1e/preview?project=6b2fd8f700288f017a0a&width=700&quality=75" alt="Adonisa on a campus path" loading="lazy"><p>Adonisa, on a campus path</p></div>
-        <div class="slide spotlight"><img src="https://fra.cloud.appwrite.io/v1/storage/buckets/adonisa-media/files/fmy4qa2l36e6x1k09394t2g6v1g6r/preview?project=6b2fd8f700288f017a0a&width=800&quality=75" alt="Adonisa in a houndstooth jacket and white sunglasses" loading="lazy"><p>Adonisa, houndstooth and white sunglasses</p></div>
-        <div class="slide"><img src="https://fra.cloud.appwrite.io/v1/storage/buckets/adonisa-media/files/fmy4qau0q4c3k2g2l1q221d5t5l2p/preview?project=6b2fd8f700288f017a0a&width=700&quality=75" alt="Adonisa in an orange headwrap" loading="lazy"><p>Adonisa, golden glow and orange headwrap</p></div>
+        <div class="slide spotlight"><img src="https://fra.cloud.appwrite.io/v1/storage/buckets/adonisa-media/files/fmy4qa2l36e6x1k09394t2g6v1g6r/preview?project=6b2fd8f700288f017a0a&width=800&quality=75" alt="Adonisa posing in a studio" loading="lazy"><p>Adonisa, full of poise</p></div>
+        <div class="slide"><img src="https://fra.cloud.appwrite.io/v1/storage/buckets/adonisa-media/files/fmy4qau0q4c3k2g2l1q221d5t5l2p/preview?project=6b2fd8f700288f017a0a&width=700&quality=75" alt="Adonisa glowing in the light" loading="lazy"><p>Adonisa, glowing in the light</p></div>
         <div class="slide"><img src="https://fra.cloud.appwrite.io/v1/storage/buckets/adonisa-media/files/fmy4qbieu3f5p6e513b0k2p0k6842/preview?project=6b2fd8f700288f017a0a&width=700&quality=75" alt="Adonisa leaning on a stool, in black and white" loading="lazy"><p>Adonisa, calm and sure, in black and white</p></div>
-        <div class="slide"><img src="https://fra.cloud.appwrite.io/v1/storage/buckets/adonisa-media/files/fmy4qaks56w1m4w5t3f6d0q1r671i/preview?project=6b2fd8f700288f017a0a&width=700&quality=75" alt="Adonisa seated in a studio, navy outfit" loading="lazy"><p>Adonisa, quiet and confident in the studio</p></div>
-        <div class="slide"><img src="https://fra.cloud.appwrite.io/v1/storage/buckets/adonisa-media/files/fmy4qahm5102a1q5d4i055405384f/preview?project=6b2fd8f700288f017a0a&width=700&quality=75" alt="Adonisa in a blue dress in the street" loading="lazy"><p>Adonisa, in a blue dress on the street</p></div>
+        <div class="slide"><img src="https://fra.cloud.appwrite.io/v1/storage/buckets/adonisa-media/files/fmy4qaks56w1m4w5t3f6d0q1r671i/preview?project=6b2fd8f700288f017a0a&width=700&quality=75" alt="Adonisa seated in a studio" loading="lazy"><p>Adonisa, quiet and confident in the studio</p></div>
+        <div class="slide"><img src="https://fra.cloud.appwrite.io/v1/storage/buckets/adonisa-media/files/fmy4qahm5102a1q5d4i055405384f/preview?project=6b2fd8f700288f017a0a&width=700&quality=75" alt="Adonisa out on the street" loading="lazy"><p>Adonisa, out on the street</p></div>
         <div class="slide"><img class="bw-bloom" id="bw-photo" src="https://fra.cloud.appwrite.io/v1/storage/buckets/adonisa-media/files/fmy4qa9cv192i5y501l353n1v5339/preview?project=6b2fd8f700288f017a0a&width=700&quality=75" alt="Adonisa laughing, in black and white" loading="lazy"><p>Adonisa, laughing hard. Tap the photo to see it in colour.</p></div>
       </div>
       <div class="gallery-nav">
@@ -224,8 +229,8 @@
         <button class="arrow-btn" id="next-btn" type="button" aria-label="Next photo">&#8250;</button>
       </div>
     </div>
-    <div class="video-card feature"><video src="videos/VID-20251218-WA0018.mp4" controls preload="metadata" playsinline muted data-poster="4" data-start="2"></video><p>The studio shoot, green dress and petals on the floor</p></div>
-<div class="video-card "><video src="https://fra.cloud.appwrite.io/v1/storage/buckets/adonisa-media/files/fmy4qdckj4h004h6h4p0r2o020d67/view?project=6b2fd8f700288f017a0a" controls preload="metadata" playsinline data-poster="11" data-start="0" ></video><p>Catwalk in orange, between two buses</p></div><div class="video-card "><video src="https://fra.cloud.appwrite.io/v1/storage/buckets/adonisa-media/files/fmy4qdik116034o3t3i2f053f211j/view?project=6b2fd8f700288f017a0a" controls preload="metadata" playsinline data-poster="7" data-start="0" ></video><p>Catwalk in a rust satin gown, in the plaza</p></div><div class="video-card "><video src="https://fra.cloud.appwrite.io/v1/storage/buckets/adonisa-media/files/fmy4qdf7a5x0q212m1e1v4s2y2c62/view?project=6b2fd8f700288f017a0a" controls preload="metadata" playsinline data-poster="7" data-start="0" ></video><p>Catwalk in black and white, cape spread wide</p></div>
+    <div class="video-card feature"><button class="video-load" type="button">Tap to load this video<span>0:12 long, 1.6 MB</span></button><video style="display:none" data-src="videos/VID-20251218-WA0018.mp4" controls preload="none" playsinline data-poster="4" data-start="2"></video><p>The studio shoot, petals on the floor</p></div>
+<div class="video-card "><button class="video-load" type="button">Tap to load this video<span>0:22 long, 2.7 MB</span></button><video style="display:none" data-src="https://fra.cloud.appwrite.io/v1/storage/buckets/adonisa-media/files/fmy4qdckj4h004h6h4p0r2o020d67/view?project=6b2fd8f700288f017a0a" controls preload="none" playsinline data-poster="11" data-start="0" ></video><p>Catwalk, between two buses</p></div><div class="video-card "><button class="video-load" type="button">Tap to load this video<span>0:21 long, 2.6 MB</span></button><video style="display:none" data-src="https://fra.cloud.appwrite.io/v1/storage/buckets/adonisa-media/files/fmy4qdik116034o3t3i2f053f211j/view?project=6b2fd8f700288f017a0a" controls preload="none" playsinline data-poster="7" data-start="0" ></video><p>Catwalk, in the plaza</p></div><div class="video-card "><button class="video-load" type="button">Tap to load this video<span>0:16 long, 2.9 MB</span></button><video style="display:none" data-src="https://fra.cloud.appwrite.io/v1/storage/buckets/adonisa-media/files/fmy4qdf7a5x0q212m1e1v4s2y2c62/view?project=6b2fd8f700288f017a0a" controls preload="none" playsinline data-poster="7" data-start="0" ></video><p>Catwalk in black and white, cape spread wide</p></div>
   </section>
 
   <section id="friends" class="fade">
@@ -233,8 +238,8 @@
     <div class="rule"></div>
     <p>Some days are made by the people beside you, waving, cheering, and walking the road with you.</p>
     <figure><img class="photo land" src="https://fra.cloud.appwrite.io/v1/storage/buckets/adonisa-media/files/fmy4qaxgx5f640s64045s4o45105z/preview?project=6b2fd8f700288f017a0a&width=800&quality=75" alt="A group of friends in front of a gate" loading="lazy"><figcaption>Friends, together outside</figcaption></figure>
-<div class="video-card feature"><video src="https://fra.cloud.appwrite.io/v1/storage/buckets/adonisa-media/files/fmy4qdn5z4a6s5m394x2a0b3r3136/view?project=6b2fd8f700288f017a0a" controls preload="metadata" playsinline data-poster="17" data-start="0" muted></video><p>Some days begin here, friends waving, then the stage</p></div>
-    <p class="note">The clip is loud, so it starts muted. Tap for sound.</p>
+<div class="video-card feature"><button class="video-load" type="button">Tap to load this video<span>0:20 long, 3.7 MB</span></button><video style="display:none" data-src="https://fra.cloud.appwrite.io/v1/storage/buckets/adonisa-media/files/fmy4qdn5z4a6s5m394x2a0b3r3136/view?project=6b2fd8f700288f017a0a" controls preload="none" playsinline data-poster="17" data-start="0"></video><p>Some days begin here, friends waving, then the stage</p></div>
+    <p class="note">This clip has loud music. Turn the sound down first if you like.</p>
   </section>
 
   <section id="jcf" class="fade">
@@ -242,7 +247,7 @@
     <div class="rule"></div>
     <p><span class="badge">JCF, 2nd place</span></p>
     <p>Adonisa walked the JCF stage in a pink and purple sequin gown, crown and sash, and came second.</p>
-<div class="video-card feature"><video src="https://fra.cloud.appwrite.io/v1/storage/buckets/adonisa-media/files/fmy4qcqrs1l6s10384l49374l5346/view?project=6b2fd8f700288f017a0a" controls preload="metadata" playsinline data-poster="2" data-start="0" ></video><p>JCF runway walk, purple gown, crown and sash</p></div><div class="video-card "><video src="https://fra.cloud.appwrite.io/v1/storage/buckets/adonisa-media/files/fmy4rsqxa2a1i4w6s0r3y3a2l5j2w/view?project=6b2fd8f700288f017a0a" controls preload="metadata" playsinline data-poster="8" data-start="0" ></video><p>JCF line up, Adonisa standing at the right</p></div><div class="video-card "><video src="https://fra.cloud.appwrite.io/v1/storage/buckets/adonisa-media/files/fmy4rshi21q3e5f4h636t430w5y2y/view?project=6b2fd8f700288f017a0a" controls preload="metadata" playsinline data-poster="6" data-start="0" ></video><p>JCF after the crowning, waving and dancing</p></div>
+<div class="video-card feature"><button class="video-load" type="button">Tap to load this video<span>0:06 long, 2.4 MB</span></button><video style="display:none" data-src="https://fra.cloud.appwrite.io/v1/storage/buckets/adonisa-media/files/fmy4qcqrs1l6s10384l49374l5346/view?project=6b2fd8f700288f017a0a" controls preload="none" playsinline data-poster="2" data-start="0" ></video><p>JCF runway walk, crown and sash</p></div><div class="video-card "><button class="video-load" type="button">Tap to load this video<span>0:16 long, 5.9 MB</span></button><video style="display:none" data-src="https://fra.cloud.appwrite.io/v1/storage/buckets/adonisa-media/files/fmy4rsqxa2a1i4w6s0r3y3a2l5j2w/view?project=6b2fd8f700288f017a0a" controls preload="none" playsinline data-poster="8" data-start="0" ></video><p>JCF line up, Adonisa standing at the right</p></div><div class="video-card "><button class="video-load" type="button">Tap to load this video<span>0:35 long, 12.5 MB</span></button><video style="display:none" data-src="https://fra.cloud.appwrite.io/v1/storage/buckets/adonisa-media/files/fmy4rshi21q3e5f4h636t430w5y2y/view?project=6b2fd8f700288f017a0a" controls preload="none" playsinline data-poster="6" data-start="0" ></video><p>JCF after the crowning, waving and dancing</p></div>
   </section>
 
   <section id="jos" class="fade">
@@ -252,16 +257,22 @@
     <p>At the Jos Award Festival, Adonisa took first place. This is her crowning moment.</p>
     <figure><img class="photo land32" src="https://fra.cloud.appwrite.io/v1/storage/buckets/adonisa-media/files/fmy4q9y2k6q294e041e2m1u2u0c25/preview?project=6b2fd8f700288f017a0a&width=900&quality=75" alt="Adonisa waving in her red gown and crown at the Jos Award Festival" loading="lazy"><figcaption>Adonisa, crowned at the Jos Award Festival</figcaption></figure>
     <figure><img class="photo tall916" src="https://fra.cloud.appwrite.io/v1/storage/buckets/adonisa-media/files/fmy4qb07e1d0n6a32443s476c453r/preview?project=6b2fd8f700288f017a0a&width=700&quality=75" alt="Adonisa seated in her red gown with a bouquet" loading="lazy"><figcaption>Adonisa, seated with her bouquet</figcaption></figure>
-<div class="video-card feature"><video src="https://fra.cloud.appwrite.io/v1/storage/buckets/adonisa-media/files/fmy4qc718334z2e12383p0507112u/view?project=6b2fd8f700288f017a0a" controls preload="metadata" playsinline data-poster="21" data-start="0" ></video><p>The crowning walk, red gown, crown, sash and bouquet</p></div><div class="video-card "><video src="https://fra.cloud.appwrite.io/v1/storage/buckets/adonisa-media/files/fmy4qc54q6a0b4l516d4513095l6m/view?project=6b2fd8f700288f017a0a" controls preload="metadata" playsinline data-poster="6" data-start="0" ></video><p>On stage in traditional dress, Contestant 8</p></div><div class="video-card "><video src="https://fra.cloud.appwrite.io/v1/storage/buckets/adonisa-media/files/fmy4qbjoz6j3e2v3l165x0q270c2o/view?project=6b2fd8f700288f017a0a" controls preload="metadata" playsinline data-poster="14" data-start="0" ></video><p>On stage with a microphone, in a black cape gown</p></div>
+<div class="video-card feature"><button class="video-load" type="button">Tap to load this video<span>0:25 long, 4.2 MB</span></button><video style="display:none" data-src="https://fra.cloud.appwrite.io/v1/storage/buckets/adonisa-media/files/fmy4qc718334z2e12383p0507112u/view?project=6b2fd8f700288f017a0a" controls preload="none" playsinline data-poster="21" data-start="0" ></video><p>The crowning walk, crown, sash and bouquet</p></div><div class="video-card "><button class="video-load" type="button">Tap to load this video<span>0:09 long, 1.6 MB</span></button><video style="display:none" data-src="https://fra.cloud.appwrite.io/v1/storage/buckets/adonisa-media/files/fmy4qc54q6a0b4l516d4513095l6m/view?project=6b2fd8f700288f017a0a" controls preload="none" playsinline data-poster="6" data-start="0" ></video><p>On stage, Contestant 8</p></div><div class="video-card "><button class="video-load" type="button">Tap to load this video<span>0:27 long, 4.6 MB</span></button><video style="display:none" data-src="https://fra.cloud.appwrite.io/v1/storage/buckets/adonisa-media/files/fmy4qbjoz6j3e2v3l165x0q270c2o/view?project=6b2fd8f700288f017a0a" controls preload="none" playsinline data-poster="14" data-start="0" ></video><p>On stage with a microphone</p></div>
   </section>
 
   <section id="closing" class="fade">
     <h2>From John, with love</h2>
     <div class="rule"></div>
     <figure><img class="photo tall" src="https://fra.cloud.appwrite.io/v1/storage/buckets/adonisa-media/files/fmy4qayu9230q703h1v254z0p3s1h/preview?project=6b2fd8f700288f017a0a&width=800&quality=75" alt="John beside Adonisa at her Jos Award crowning" loading="lazy"><figcaption>John beside Adonisa, at her Jos Award crowning</figcaption></figure>
+    <div class="card">
+      <h2>Twenty</h2>
+      <p>I met you in my first year, and I counted the years to this day. You have already lived through so much, and it has shaped the woman you are.</p>
+      <p>Your twenties are yours to step into. Find out more about yourself, try new doors, reach for what you have always wanted, and enjoy every step.</p>
+      <p>Look back and see how far you have come, nkem. Then look ahead. The best is still coming.</p>
+    </div>
     <div class="love-note">
-      <p>Happy birthday, Adonisa. Thank you for the cakes, the words, the music, and for being you. I am proud of all you do, and I love watching you grow in each of your gifts.</p>
-      <p>Today is yours. Eat cake, laugh a lot, and know that I am cheering for you, today and all year.</p>
+      <p>Happy birthday, Adonisa. Thank you for the words, the music, and for being you. I am proud of all you do, and I love watching you grow in each of your gifts.</p>
+      <p>Today is yours. Laugh a lot, dance a little, and know that I am cheering for you, today and all year.</p>
       <p>John</p>
     </div>
     <div class="hug-area" id="hug-area">
@@ -369,7 +380,7 @@
   var audioCtx = null;
   var johnNotes = [
     "You make ordinary days feel special.",
-    "Thank you for the cakes, the words, and you.",
+    "Thank you for the words, the music, and you.",
     "I am so proud of all you do.",
     "Your laugh is my favourite sound.",
     "Happy birthday, my love. Today is yours."
@@ -413,10 +424,21 @@
     }
   });
 
-  document.querySelectorAll("video").forEach(function (v) {
+  document.querySelectorAll(".video-card").forEach(function (card) {
+    var btn = card.querySelector(".video-load");
+    var v = card.querySelector("video");
+    if (!btn || !v) { return; }
     var posterT = parseFloat(v.getAttribute("data-poster") || "0");
     var startT = parseFloat(v.getAttribute("data-start") || "0");
     var posterSet = false;
+    btn.addEventListener("click", function () {
+      if (!v.getAttribute("src")) {
+        v.setAttribute("src", v.getAttribute("data-src"));
+        v.load();
+      }
+      v.style.display = "block";
+      btn.style.display = "none";
+    });
     v.addEventListener("loadedmetadata", function () {
       if (!posterSet && posterT > 0 && posterT < v.duration) {
         try { v.currentTime = posterT; posterSet = true; } catch (e) {}
