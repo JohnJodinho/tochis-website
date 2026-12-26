@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adonisa's Diary</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #FFF8EE; color: #5C3A2E; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 18px; line-height: 1.6; }
+  .page { max-width: 480px; margin: 0 auto; padding: 32px 20px 40px 20px; }
+  h1 { font-family: Georgia, "Times New Roman", serif; font-size: 40px; line-height: 1.15; text-align: center; margin: 12px 0 8px 0; }
+  .rule { width: 56px; height: 4px; background: #1F3A5F; border-radius: 4px; margin: 0 auto 16px auto; }
+  p { text-align: center; margin: 0 0 16px 0; }
+  .card { background: #FFFDF7; border: 2px solid #F7C8C8; border-radius: 18px; padding: 20px; margin: 0 0 16px 0; }
+  textarea { width: 100%; min-height: 180px; border: 2px solid #E8A0A8; border-radius: 12px; padding: 14px; font-size: 18px; font-family: Georgia, "Times New Roman", serif; color: #5C3A2E; background: #FFF8EE; resize: vertical; }
+  .big-btn { display: block; width: 100%; min-height: 56px; padding: 16px 20px; margin: 12px 0 8px 0; background: #D9A441; color: #5C3A2E; border: none; border-radius: 999px; font-size: 19px; font-weight: 700; cursor: pointer; }
+  .saved { display: none; text-align: center; color: #1F3A5F; font-family: Georgia, "Times New Roman", serif; font-size: 20px; }
+  .saved.show { display: block; }
+  a { color: #1F3A5F; font-weight: 700; }
+  .petal { display: inline-block; animation: floaty 3s ease-in-out infinite alternate; }
+  @keyframes floaty { from { transform: translateY(0) rotate(-6deg); } to { transform: translateY(-8px) rotate(6deg); } }
+</style>
+</head>
+<body>
+<div class="page">
+  <h1>Adonisa's Diary <span class="petal">&#10084;</span></h1>
+  <div class="rule"></div>
+  <p>A quiet page for your year, for notes, thoughts, and the small moments worth keeping.</p>
+  <div class="card">
+    <p>Write what today felt like. There is no right way to begin.</p>
+    <textarea id="entry" placeholder="Dear diary..."></textarea>
+    <button class="big-btn" id="save-btn" type="button">Keep this note</button>
+    <p class="saved" id="saved">Kept, just for you.</p>
+    <p style="font-size:16px;">Your note stays on this device, in this browser, until you clear it.</p>
+  </div>
+  <div class="card">
+    <p>More is coming here soon: reminders, voice notes, and a place for your photos and videos, all in one year long diary.</p>
+  </div>
+  <p><a href="index.html">Back to your birthday page</a></p>
+  <p style="font-size:16px;">Made for Adonisa, with love</p>
+</div>
+<script>
+  var box = document.getElementById("entry");
+  try { box.value = localStorage.getItem("adonisa-diary-entry") || ""; } catch (e) {}
+  document.getElementById("save-btn").addEventListener("click", function () {
+    try { localStorage.setItem("adonisa-diary-entry", box.value); } catch (e) {}
+    document.getElementById("saved").classList.add("show");
+  });
+</script>
+</body>
+</html>

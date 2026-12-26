@@ -3,414 +3,132 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Happy Birthday, Tochi</title>
+<title>Happy Birthday, Adonisa</title>
 <style>
   * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    background: #FFF8EE;
-    color: #5C3A2E;
-    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-    font-size: 18px;
-    line-height: 1.6;
-  }
-  .page {
-    max-width: 480px;
-    margin: 0 auto;
-    background: #FFF8EE;
-    padding: 0 0 40px 0;
-    overflow: hidden;
-  }
-  section {
-    padding: 32px 20px;
-    margin: 0;
-  }
-  h1 {
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: 44px;
-    line-height: 1.15;
-    margin: 12px 0 8px 0;
-    color: #5C3A2E;
-    text-align: center;
-  }
-  h2 {
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: 30px;
-    line-height: 1.25;
-    margin: 0 0 12px 0;
-    color: #5C3A2E;
-    text-align: center;
-  }
-  .rule {
-    width: 56px;
-    height: 4px;
-    background: #1F3A5F;
-    border-radius: 4px;
-    margin: 0 auto 16px auto;
-  }
+  body { margin: 0; background: #FFF8EE; color: #5C3A2E; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 18px; line-height: 1.6; }
+  .page { max-width: 480px; margin: 0 auto; background: #FFF8EE; padding: 0 0 40px 0; overflow: hidden; }
+  section { padding: 32px 20px; margin: 0; position: relative; }
+  h1 { font-family: Georgia, "Times New Roman", serif; font-size: 44px; line-height: 1.15; margin: 12px 0 8px 0; color: #5C3A2E; text-align: center; }
+  h2 { font-family: Georgia, "Times New Roman", serif; font-size: 30px; line-height: 1.25; margin: 0 0 12px 0; color: #5C3A2E; text-align: center; }
+  .rule { width: 56px; height: 4px; background: #1F3A5F; border-radius: 4px; margin: 0 auto 16px auto; }
   p { margin: 0 0 16px 0; text-align: center; }
-  .hero-sub {
-    font-size: 20px;
-    color: #5C3A2E;
-    text-align: center;
-  }
-  .hero-photo {
-    width: 100%;
-    border-radius: 20px;
-    border: 4px solid #F7C8C8;
-    display: block;
-    margin: 20px 0;
-  }
-  .cake-wrap {
-    text-align: center;
-    padding: 16px 0 8px 0;
-    position: relative;
-  }
-  .candles {
-    display: flex;
-    justify-content: center;
-    gap: 18px;
-    height: 78px;
-    align-items: flex-end;
-  }
-  .candle {
-    background: none;
-    border: none;
-    padding: 8px 4px 0 4px;
-    cursor: pointer;
-    min-width: 44px;
-    min-height: 64px;
-  }
-  .flame {
-    display: block;
-    width: 14px;
-    height: 20px;
-    margin: 0 auto 2px auto;
-    background: #D9A441;
-    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
-    animation: flicker 0.9s ease-in-out infinite alternate;
-  }
+  .note { font-size: 16px; }
+  .hero-sub { font-size: 20px; text-align: center; }
+  .photo { width: 100%; display: block; border-radius: 20px; border: 4px solid #F7C8C8; background: #FFFDF7; object-fit: contain; }
+  .photo.tall { aspect-ratio: 3 / 4; }
+  .photo.square { aspect-ratio: 1 / 1; }
+  .photo.land { aspect-ratio: 4 / 3; }
+  .photo.land32 { aspect-ratio: 3 / 2; }
+  .photo.tall916 { aspect-ratio: 9 / 16; }
+  .photo.tall45 { aspect-ratio: 4 / 5; }
+  .photo.nearsq { aspect-ratio: 1 / 1; }
+  figcaption { text-align: center; font-size: 16px; margin: 10px 0 0 0; }
+  figure { margin: 0 0 18px 0; }
+  .petals { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+  .petal { position: absolute; top: -20px; width: 12px; height: 12px; background: #F7C8C8; border-radius: 50% 0 50% 50%; animation: drift 9s linear infinite; opacity: 0.8; }
+  .petal:nth-child(2) { left: 20%; animation-delay: 2s; background: #E8A0A8; }
+  .petal:nth-child(3) { left: 45%; animation-delay: 4s; }
+  .petal:nth-child(4) { left: 65%; animation-delay: 1s; background: #D9A441; }
+  .petal:nth-child(5) { left: 85%; animation-delay: 6s; background: #E8A0A8; }
+  .petal:nth-child(1) { left: 5%; }
+  @keyframes drift { from { transform: translateY(-20px) rotate(0deg); } to { transform: translateY(520px) rotate(300deg); } }
+  .hero-photo { animation: sway 6s ease-in-out infinite alternate; }
+  @keyframes sway { from { transform: rotate(-0.6deg); } to { transform: rotate(0.6deg); } }
+  .glint { position: relative; overflow: hidden; }
+  .glint::after { content: ""; position: absolute; top: 0; bottom: 0; width: 70px; background: rgba(255, 248, 238, 0.45); transform: skewX(-20deg); animation: glint 5s ease-in-out infinite; }
+  @keyframes glint { 0% { left: -90px; } 60%, 100% { left: 110%; } }
+  .cake-wrap { text-align: center; padding: 16px 0 8px 0; position: relative; }
+  .candles { display: flex; justify-content: center; gap: 18px; height: 78px; align-items: flex-end; }
+  .candle { background: none; border: none; padding: 8px 4px 0 4px; cursor: pointer; min-width: 44px; min-height: 64px; }
+  .flame { display: block; width: 14px; height: 20px; margin: 0 auto 2px auto; background: #D9A441; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; animation: flicker 0.9s ease-in-out infinite alternate; }
   .candle.out .flame { display: none; }
-  .puff {
-    display: none;
-    width: 16px;
-    height: 16px;
-    margin: 0 auto 2px auto;
-    background: #E8E0D5;
-    border-radius: 50%;
-    display: none;
-  }
+  .puff { display: none; width: 16px; height: 16px; margin: 0 auto 2px auto; background: #E8E0D5; border-radius: 50%; }
   .candle.out .puff { display: block; }
-  .stick {
-    display: block;
-    width: 10px;
-    height: 42px;
-    margin: 0 auto;
-    background: #E8A0A8;
-    border-radius: 4px;
-  }
-  .cake-top {
-    width: 220px;
-    height: 44px;
-    margin: 0 auto;
-    background: #F7C8C8;
-    border-radius: 12px 12px 0 0;
-  }
-  .cake-mid {
-    width: 220px;
-    height: 44px;
-    margin: 0 auto;
-    background: #FFFDF7;
-    border-top: 4px solid #D9A441;
-    border-bottom: 4px solid #D9A441;
-  }
-  .cake-base {
-    width: 220px;
-    height: 44px;
-    margin: 0 auto;
-    background: #E8A0A8;
-    border-radius: 0 0 12px 12px;
-  }
-  .plate {
-    width: 260px;
-    height: 12px;
-    margin: 0 auto;
-    background: #1F3A5F;
-    border-radius: 50%;
-  }
-  .cake-hint {
-    font-size: 16px;
-    margin: 12px 0 0 0;
-  }
-  .big-btn {
-    display: block;
-    width: 100%;
-    min-height: 56px;
-    padding: 16px 20px;
-    margin: 20px 0 8px 0;
-    background: #D9A441;
-    color: #5C3A2E;
-    border: none;
-    border-radius: 999px;
-    font-size: 19px;
-    font-weight: 700;
-    cursor: pointer;
-  }
-  .big-btn.rose {
-    background: #E8A0A8;
-  }
-  .wish {
-    display: none;
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: 24px;
-    text-align: center;
-    color: #1F3A5F;
-    margin: 16px 0 0 0;
-  }
+  .stick { display: block; width: 10px; height: 42px; margin: 0 auto; background: #E8A0A8; border-radius: 4px; }
+  .cake-top { width: 220px; height: 44px; margin: 0 auto; background: #F7C8C8; border-radius: 12px 12px 0 0; position: relative; overflow: hidden; }
+  .cake-top::after { content: ""; position: absolute; left: 0; right: 0; top: 8px; height: 4px; background: repeating-linear-gradient(90deg, #5C3A2E 0 18px, transparent 18px 36px); animation: drizzle 3s ease-in-out infinite alternate; }
+  @keyframes drizzle { from { transform: translateX(-12px); } to { transform: translateX(12px); } }
+  .cake-mid { width: 220px; height: 44px; margin: 0 auto; background: #FFFDF7; border-top: 4px solid #D9A441; border-bottom: 4px solid #D9A441; }
+  .cake-base { width: 220px; height: 44px; margin: 0 auto; background: #E8A0A8; border-radius: 0 0 12px 12px; }
+  .plate { width: 260px; height: 12px; margin: 0 auto; background: #1F3A5F; border-radius: 50%; }
+  .cake-hint { font-size: 16px; margin: 12px 0 0 0; }
+  .big-btn { display: block; width: 100%; min-height: 56px; padding: 16px 20px; margin: 20px 0 8px 0; background: #D9A441; color: #5C3A2E; border: none; border-radius: 999px; font-size: 19px; font-weight: 700; cursor: pointer; }
+  .big-btn.rose { background: #E8A0A8; }
+  .wish { display: none; font-family: Georgia, "Times New Roman", serif; font-size: 24px; text-align: center; color: #1F3A5F; margin: 16px 0 0 0; }
   .wish.show { display: block; }
-  .sprinkles {
-    position: relative;
-    height: 0;
-    overflow: visible;
-  }
-  .sprinkle {
-    position: absolute;
-    top: 0;
-    width: 8px;
-    height: 14px;
-    border-radius: 4px;
-    animation: fall 3s linear forwards;
-  }
-  .card {
-    background: #FFFDF7;
-    border: 2px solid #F7C8C8;
-    border-radius: 18px;
-    padding: 20px;
-    margin: 0 0 16px 0;
-  }
-  .cake-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-  }
-  .cake-grid button {
-    padding: 0;
-    border: 3px solid #F7C8C8;
-    border-radius: 16px;
-    overflow: hidden;
-    background: none;
-    cursor: pointer;
-    min-height: 140px;
-  }
-  .cake-grid img {
-    width: 100%;
-    height: 150px;
-    object-fit: cover;
-    display: block;
-  }
-  .word-card {
-    background: #FFFDF7;
-    border: 2px solid #F7C8C8;
-    border-radius: 18px;
-    padding: 22px 18px;
-    margin: 0 0 14px 0;
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: 21px;
-    text-align: center;
-  }
-  .gallery {
-    position: relative;
-  }
-  .gallery-track {
-    display: flex;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    border-radius: 18px;
-    border: 4px solid #F7C8C8;
-    background: #FFFDF7;
-  }
-  .slide {
-    min-width: 100%;
-    scroll-snap-align: center;
-    text-align: center;
-    padding: 0 0 12px 0;
-  }
-  .slide img {
-    width: 100%;
-    height: 320px;
-    object-fit: cover;
-    object-position: top center;
-    display: block;
-  }
-  .slide p {
-    margin: 12px 0 0 0;
-    font-size: 17px;
-  }
-  .gallery-nav {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin: 14px 0 0 0;
-  }
-  .arrow-btn {
-    min-width: 56px;
-    min-height: 56px;
-    border-radius: 50%;
-    border: none;
-    background: #E8A0A8;
-    color: #5C3A2E;
-    font-size: 26px;
-    cursor: pointer;
-  }
-  .dots {
-    display: flex;
-    gap: 8px;
-    justify-content: center;
-    flex-wrap: wrap;
-  }
-  .dot {
-    width: 12px;
-    height: 12px;
-    border-radius: 50%;
-    border: none;
-    background: #F7C8C8;
-    padding: 0;
-    cursor: pointer;
-  }
+  .sprinkles { position: relative; height: 0; overflow: visible; }
+  .sprinkle { position: absolute; top: 0; width: 8px; height: 14px; border-radius: 4px; animation: fall 3s linear forwards; }
+  .card { background: #FFFDF7; border: 2px solid #F7C8C8; border-radius: 18px; padding: 20px; margin: 0 0 16px 0; }
+  .old-frame { background: #F3E6C8; border: 10px solid #FFFDF7; border-radius: 6px; transform: rotate(-2deg); box-shadow: 0 6px 18px rgba(92, 58, 46, 0.25); padding: 6px; }
+  .old-frame img { filter: sepia(0.7) blur(1px); transition: filter 1.6s ease; }
+  .old-frame.developed img { filter: sepia(0) blur(0); }
+  .word-card { background: #FFFDF7; border: 2px solid #F7C8C8; border-radius: 18px; padding: 22px 18px; margin: 0 0 14px 0; font-family: Georgia, "Times New Roman", serif; font-size: 21px; text-align: center; animation: glow 4s ease-in-out infinite alternate; }
+  @keyframes glow { from { box-shadow: 0 0 0 rgba(217, 164, 65, 0); } to { box-shadow: 0 0 22px rgba(217, 164, 65, 0.45); } }
+  .gallery { position: relative; }
+  .gallery-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; border-radius: 18px; border: 4px solid #F7C8C8; background: #FFFDF7; }
+  .slide { min-width: 100%; scroll-snap-align: center; text-align: center; padding: 12px 12px 12px 12px; }
+  .slide img { width: 100%; max-height: 480px; object-fit: contain; display: block; background: #FFFDF7; }
+  .slide p { margin: 12px 0 0 0; font-size: 17px; }
+  .gallery-nav { display: flex; justify-content: space-between; align-items: center; margin: 14px 0 0 0; }
+  .arrow-btn { min-width: 56px; min-height: 56px; border-radius: 50%; border: none; background: #E8A0A8; color: #5C3A2E; font-size: 26px; cursor: pointer; }
+  .dots { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+  .dot { width: 12px; height: 12px; border-radius: 50%; border: none; background: #F7C8C8; padding: 0; cursor: pointer; }
   .dot.active { background: #1F3A5F; }
-  .keys {
-    display: flex;
-    gap: 8px;
-    margin: 18px 0;
-  }
-  .key {
-    flex: 1;
-    height: 130px;
-    background: #FFFDF7;
-    border: 2px solid #E8A0A8;
-    border-radius: 12px;
-    font-size: 26px;
-    font-weight: 700;
-    color: #5C3A2E;
-    cursor: pointer;
-    min-width: 48px;
-  }
+  .sparkle { position: absolute; width: 10px; height: 10px; background: #D9A441; transform: rotate(45deg); animation: twinkle 1.8s ease-in-out infinite alternate; pointer-events: none; }
+  @keyframes twinkle { from { opacity: 0.2; transform: rotate(45deg) scale(0.7); } to { opacity: 1; transform: rotate(45deg) scale(1.2); } }
+  .spotlight { position: relative; overflow: hidden; }
+  .spotlight::after { content: ""; position: absolute; top: 0; bottom: 0; width: 90px; background: linear-gradient(90deg, transparent, rgba(255, 248, 238, 0.55), transparent); animation: sweep 6s ease-in-out infinite; pointer-events: none; }
+  @keyframes sweep { 0% { left: -100px; } 70%, 100% { left: 110%; } }
+  .bw-bloom { filter: grayscale(1); transition: filter 1s ease; cursor: pointer; }
+  .bw-bloom.colour { filter: grayscale(0); }
+  .keys { display: flex; gap: 8px; margin: 18px 0; }
+  .key { flex: 1; height: 130px; background: #FFFDF7; border: 2px solid #E8A0A8; border-radius: 12px; font-size: 26px; font-weight: 700; color: #5C3A2E; cursor: pointer; min-width: 48px; }
   .key.playing { background: #D9A441; }
-  .music-note {
-    min-height: 56px;
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: 21px;
-    text-align: center;
-    color: #1F3A5F;
-  }
-  .video-card {
-    background: #FFFDF7;
-    border: 2px solid #F7C8C8;
-    border-radius: 18px;
-    padding: 12px;
-    margin: 0 0 18px 0;
-  }
-  .video-card video {
-    width: 100%;
-    border-radius: 12px;
-    display: block;
-    background: #5C3A2E;
-  }
-  .video-card p {
-    margin: 12px 0 4px 0;
-    font-size: 17px;
-  }
-  .love-note {
-    background: #FFFDF7;
-    border: 2px solid #F7C8C8;
-    border-radius: 18px;
-    padding: 22px 18px;
-    text-align: center;
-  }
+  .music-note { min-height: 56px; font-family: Georgia, "Times New Roman", serif; font-size: 21px; text-align: center; color: #1F3A5F; }
+  .video-card { background: #FFFDF7; border: 2px solid #F7C8C8; border-radius: 18px; padding: 12px; margin: 0 0 18px 0; }
+  .video-card video { width: 100%; aspect-ratio: 9 / 16; object-fit: contain; border-radius: 12px; display: block; background: #5C3A2E; max-height: 560px; }
+  .video-card.wide video { aspect-ratio: 16 / 9; max-height: 300px; }
+  .video-card p { margin: 12px 0 4px 0; font-size: 17px; }
+  .video-card.feature { border-color: #D9A441; border-width: 3px; }
+  .love-note { background: #FFFDF7; border: 2px solid #F7C8C8; border-radius: 18px; padding: 22px 18px; text-align: center; }
   .love-note p { text-align: center; }
-  .hug-area {
-    position: relative;
-    text-align: center;
-    padding: 8px 0 0 0;
-    min-height: 90px;
-  }
-  .heart {
-    position: absolute;
-    font-size: 28px;
-    color: #E8A0A8;
-    animation: floatUp 2s ease-out forwards;
-    pointer-events: none;
-  }
-  .hug-text {
-    display: none;
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: 22px;
-    color: #1F3A5F;
-    margin: 12px 0 0 0;
-  }
+  .hug-area { position: relative; text-align: center; padding: 8px 0 0 0; min-height: 90px; }
+  .heart { position: absolute; font-size: 28px; color: #E8A0A8; animation: floatUp 2s ease-out forwards; pointer-events: none; }
+  .hug-text { display: none; font-family: Georgia, "Times New Roman", serif; font-size: 22px; color: #1F3A5F; margin: 12px 0 0 0; }
   .hug-text.show { display: block; }
-  footer {
-    padding: 28px 20px 12px 20px;
-    text-align: center;
-    font-size: 16px;
-  }
-  footer a {
-    color: #1F3A5F;
-    font-weight: 700;
-  }
-  .fade {
-    opacity: 0;
-    transform: translateY(16px);
-    transition: opacity 0.7s ease, transform 0.7s ease;
-  }
-  .fade.visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
-  #lightbox {
-    position: fixed;
-    inset: 0;
-    background: rgba(92, 58, 46, 0.9);
-    display: none;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-    z-index: 20;
-  }
+  footer { padding: 28px 20px 12px 20px; text-align: center; font-size: 16px; }
+  footer a { color: #1F3A5F; font-weight: 700; }
+  .fade { opacity: 0; transform: translateY(16px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .fade.visible { opacity: 1; transform: translateY(0); }
+  #lightbox { position: fixed; inset: 0; background: rgba(92, 58, 46, 0.9); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 20; }
   #lightbox.open { display: flex; }
-  #lightbox img {
-    max-width: 100%;
-    max-height: 80vh;
-    border-radius: 16px;
-    border: 4px solid #FFF8EE;
-  }
-  #lightbox p {
-    color: #FFF8EE;
-    text-align: center;
-    margin: 12px 0 0 0;
-  }
-  @keyframes flicker {
-    from { transform: scale(1) rotate(-2deg); opacity: 1; }
-    to { transform: scale(1.15) rotate(2deg); opacity: 0.85; }
-  }
-  @keyframes fall {
-    from { transform: translateY(0) rotate(0deg); opacity: 1; }
-    to { transform: translateY(260px) rotate(240deg); opacity: 0; }
-  }
-  @keyframes floatUp {
-    from { transform: translateY(0) scale(1); opacity: 1; }
-    to { transform: translateY(-90px) scale(1.4); opacity: 0; }
-  }
+  #lightbox img { max-width: 100%; max-height: 80vh; border-radius: 16px; border: 4px solid #FFF8EE; }
+  #lightbox p { color: #FFF8EE; text-align: center; margin: 12px 0 0 0; }
+  .badge { display: inline-block; background: #1F3A5F; color: #FFF8EE; border-radius: 999px; padding: 4px 14px; font-size: 15px; font-weight: 700; }
+  .badge.gold { background: #D9A441; color: #5C3A2E; }
+  @keyframes flicker { from { transform: scale(1) rotate(-2deg); opacity: 1; } to { transform: scale(1.15) rotate(2deg); opacity: 0.85; } }
+  @keyframes fall { from { transform: translateY(0) rotate(0deg); opacity: 1; } to { transform: translateY(260px) rotate(240deg); opacity: 0; } }
+  @keyframes floatUp { from { transform: translateY(0) scale(1); opacity: 1; } to { transform: translateY(-90px) scale(1.4); opacity: 0; } }
 </style>
 </head>
 <body>
 <div class="page">
 
   <section id="hero">
-    <h1>Happy Birthday, Tochi</h1>
+    <div class="petals"><span class="petal"></span><span class="petal"></span><span class="petal"></span><span class="petal"></span><span class="petal"></span></div>
+    <h1>Happy Birthday, Adonisa</h1>
     <div class="rule"></div>
     <p class="hero-sub">A little gift, made just for you</p>
-    <img class="hero-photo" src="images/20241027_105610.jpg" alt="Tochi">
+    <figure class="glint"><img class="photo tall hero-photo" src="https://fra.cloud.appwrite.io/v1/storage/buckets/adonisa-media/files/fmy4qb285205406706j6o3321655q/preview?project=6b2fd8f700288f017a0a&width=900&quality=75" alt="Adonisa in a white dress" loading="eager"><figcaption>Adonisa, in white</figcaption></figure>
+    <p>Tap play below, and she says hello.</p>
+<div class="video-card feature"><video src="https://fra.cloud.appwrite.io/v1/storage/buckets/adonisa-media/files/fmy4qe7qs5f305g0t6d43431n435y/view?project=6b2fd8f700288f017a0a" controls preload="metadata" playsinline data-poster="4" data-start="0" muted autoplay loop></video><p>Adonisa says hello, a selfie greeting</p></div>
+  </section>
+
+  <section id="cake" class="fade">
+    <h2>Make a wish</h2>
+    <div class="rule"></div>
+    <figure><img class="photo square" src="https://fra.cloud.appwrite.io/v1/storage/buckets/adonisa-media/files/fmy4qbbxj6x3d59552m062d2l241m/preview?project=6b2fd8f700288f017a0a&width=900&quality=75" alt="Adonisa in an Ankara dress" loading="lazy"><figcaption>Adonisa, in Ankara</figcaption></figure>
     <div class="cake-wrap">
       <div class="sprinkles" id="sprinkles"></div>
       <div class="candles" id="candles">
@@ -430,51 +148,42 @@
     <p class="wish" id="wish">Your wish is sealed with love</p>
   </section>
 
+  <section id="start" class="fade">
+    <h2>From the start</h2>
+    <div class="rule"></div>
+    <p>Long before the stage lights and the crowns, there was this little one.</p>
+    <figure class="old-frame" id="baby-frame"><img class="photo land" src="https://fra.cloud.appwrite.io/v1/storage/buckets/adonisa-media/files/fmy4qb9870s2k0p3x3a722y2c1v2k/preview?project=6b2fd8f700288f017a0a&width=900&quality=75" alt="Adonisa as a baby" loading="lazy"><figcaption>Adonisa, as a baby</figcaption></figure>
+    <p class="note">Scroll back here and watch the old photo come to colour.</p>
+  </section>
+
+  <section id="everyday" class="fade">
+    <h2>Everyday joy</h2>
+    <div class="rule"></div>
+    <p>Laughing in a garden, walking in the sun, just being herself.</p>
+    <figure><img class="photo square" src="https://fra.cloud.appwrite.io/v1/storage/buckets/adonisa-media/files/fmy4qbfhf056h3d444w4q000w1i5l/preview?project=6b2fd8f700288f017a0a&width=900&quality=75" alt="Adonisa laughing in a garden" loading="lazy"><figcaption>A laugh in the garden</figcaption></figure>
+<div class="video-card "><video src="https://fra.cloud.appwrite.io/v1/storage/buckets/adonisa-media/files/fmy4qe9i21e5z0d2c412m3y42146m/view?project=6b2fd8f700288f017a0a" controls preload="metadata" playsinline data-poster="15" data-start="0" muted></video><p>A walk in a floral dress, smiling at the camera</p></div><div class="video-card "><video src="https://fra.cloud.appwrite.io/v1/storage/buckets/adonisa-media/files/fmy4rt0215e0d0t6o2f3z416z1l3l/view?project=6b2fd8f700288f017a0a" controls preload="metadata" playsinline data-poster="15" data-start="0" muted></video><p>A quiet selfie, green headwrap, a big grin at the end</p></div><div class="video-card "><video src="https://fra.cloud.appwrite.io/v1/storage/buckets/adonisa-media/files/fmy4qe4mt2a1w2i671b3h0t2h4f6k/view?project=6b2fd8f700288f017a0a" controls preload="metadata" playsinline data-poster="12" data-start="0" muted></video><p>A quiet pause, chin on her hand</p></div>
+  </section>
+
   <section id="pastry" class="fade">
     <h2>Made with love, flour and sugar</h2>
     <div class="rule"></div>
     <p>You turn flour and sugar into joy. Every cake you make carries your care, your patience, and your sweet touch. This part is for the pastry chef in you.</p>
-    <div class="cake-grid">
-      <button type="button" data-full="images/20241219_172110.jpg" aria-label="See photo larger"><img src="images/20241219_172110.jpg" alt="Tochi"></button>
-      <button type="button" data-full="images/20260111_175311.jpg" aria-label="See photo larger"><img src="images/20260111_175311.jpg" alt="A sweet moment"></button>
-      <button type="button" data-full="images/IMG-20250216-WA0037.jpg" aria-label="See photo larger"><img src="images/IMG-20250216-WA0037.jpg" alt="Tochi"></button>
-      <button type="button" data-full="images/IMG-20250407-WA0007.jpg" aria-label="See photo larger"><img src="images/IMG-20250407-WA0007.jpg" alt="A sweet moment"></button>
-    </div>
-    <p style="font-size:16px; margin-top:14px;">Tap a photo to see it larger. Tap it again to close.</p>
+<div class="video-card feature"><video src="https://fra.cloud.appwrite.io/v1/storage/buckets/adonisa-media/files/fmy4qd45m3p3h21224k5o6m1i420q/view?project=6b2fd8f700288f017a0a" controls preload="metadata" playsinline data-poster="10" data-start="0" muted></video><p>A finished cake, yellow frosting and a navy piped border</p></div>
+    <div class="video-card"><video src="videos/VID-20260814-WA0008.mp4" controls preload="metadata" playsinline muted data-poster="2" data-start="0"></video><p>Chocolate drizzle, close up</p></div>
+<div class="video-card "><video src="https://fra.cloud.appwrite.io/v1/storage/buckets/adonisa-media/files/fmy4qd73h364c0q5b5x2v0w6q375f/view?project=6b2fd8f700288f017a0a" controls preload="metadata" playsinline data-poster="5" data-start="0" ></video><p>A money bouquet, made of rolled notes and red ribbon</p></div>
   </section>
 
   <section id="words" class="fade">
     <h2>Words she carries</h2>
     <div class="rule"></div>
     <p>Four small lines, for your birthday.</p>
-    <div class="word-card fade">May this year taste as sweet as your cakes.</div>
-    <div class="word-card fade">May your words find the people who need them.</div>
-    <div class="word-card fade">May your music stay close, in every quiet hour.</div>
-    <div class="word-card fade">May you be loved as much as you love others.</div>
-  </section>
-
-  <section id="model" class="fade">
-    <h2>In front of the camera</h2>
-    <div class="rule"></div>
-    <p>Swipe or tap the arrows to look through the photos.</p>
-    <div class="gallery">
-      <div class="gallery-track" id="gallery-track">
-        <div class="slide"><img src="images/7237f79126ca46a7ad92c1b0e4cc8bf9.jpg" alt="Tochi"><p>Tochi</p></div>
-        <div class="slide"><img src="images/IMG-20250407-WA0005(1).jpg" alt="A sweet moment"><p>A sweet moment</p></div>
-        <div class="slide"><img src="images/IMG-20250420-WA0036.jpg" alt="On stage"><p>On stage</p></div>
-        <div class="slide"><img src="images/IMG-20250730-WA0047.jpg" alt="Behind the scenes"><p>Behind the scenes</p></div>
-        <div class="slide"><img src="images/IMG-20251105-WA0029.jpg" alt="Tochi"><p>Tochi</p></div>
-        <div class="slide"><img src="images/IMG-20260508-WA0038.jpg" alt="A sweet moment"><p>A sweet moment</p></div>
-        <div class="slide"><img src="images/IMG-20261004-WA0001.jpg" alt="On stage"><p>On stage</p></div>
-        <div class="slide"><img src="images/IMG-20261106-WA0032.jpg" alt="Behind the scenes"><p>Behind the scenes</p></div>
-        <div class="slide"><img src="images/Screenshot_20240218-101240_WhatsApp.jpg" alt="Tochi"><p>Tochi</p></div>
-      </div>
-      <div class="gallery-nav">
-        <button class="arrow-btn" id="prev-btn" type="button" aria-label="Previous photo">&#8249;</button>
-        <div class="dots" id="dots"></div>
-        <button class="arrow-btn" id="next-btn" type="button" aria-label="Next photo">&#8250;</button>
-      </div>
-    </div>
+    <figure><img class="photo square" src="https://fra.cloud.appwrite.io/v1/storage/buckets/adonisa-media/files/fmy4qb6p62j4h6z4t3n3t0e0t2b0v/preview?project=6b2fd8f700288f017a0a&width=900&quality=75" alt="Adonisa smiling at a restaurant table" loading="lazy"><figcaption>Adonisa, smiling over lunch</figcaption></figure>
+    <div class="word-card">May this year taste as sweet as your cakes.</div>
+    <div class="word-card">May your words find the people who need them.</div>
+    <div class="word-card">May your music stay close, in every quiet hour.</div>
+    <div class="word-card">May you be loved as much as you love others.</div>
+<div class="video-card feature"><video src="https://fra.cloud.appwrite.io/v1/storage/buckets/adonisa-media/files/fmy4qdpu5671e154n0w5i4a24401e/view?project=6b2fd8f700288f017a0a" controls preload="metadata" playsinline data-poster="28" data-start="0" ></video><p>Adonisa speaks to camera, and ends with a laugh</p></div>
+    <p class="note">Tap play to hear her. This one has sound.</p>
   </section>
 
   <section id="music" class="fade">
@@ -491,37 +200,66 @@
     <p class="music-note" id="music-note">Tap a key to hear a note from John.</p>
   </section>
 
-  <section id="videos" class="fade">
-    <h2>Moments to watch</h2>
+  <section id="model" class="fade">
+    <h2>In front of the camera</h2>
     <div class="rule"></div>
-    <p>Tap a video to play it.</p>
-    <div class="video-card">
-      <video src="videos/VID-20250406-WA0022.mp4" controls preload="metadata" muted playsinline></video>
-      <p>A sweet moment</p>
+    <p>Swipe or tap the arrows to look through the photos. Tap a photo to see it larger.</p>
+    <div class="gallery">
+      <span class="sparkle" style="top: 8px; left: 12%;"></span>
+      <span class="sparkle" style="top: 22px; right: 10%; animation-delay: 0.6s;"></span>
+      <div class="gallery-track" id="gallery-track">
+        <div class="slide"><img src="https://fra.cloud.appwrite.io/v1/storage/buckets/adonisa-media/files/fmy4qb58z3h6d2v1k3d3c281c5y6q/preview?project=6b2fd8f700288f017a0a&width=700&quality=75" alt="Adonisa in a Dior print shirt" loading="lazy"><p>Adonisa, in a Dior print shirt</p></div>
+        <div class="slide"><img src="https://fra.cloud.appwrite.io/v1/storage/buckets/adonisa-media/files/fmy4qavll0l0p5y5m073t3a370v1e/preview?project=6b2fd8f700288f017a0a&width=700&quality=75" alt="Adonisa on a campus path" loading="lazy"><p>Adonisa, on a campus path</p></div>
+        <div class="slide spotlight"><img src="https://fra.cloud.appwrite.io/v1/storage/buckets/adonisa-media/files/fmy4qa2l36e6x1k09394t2g6v1g6r/preview?project=6b2fd8f700288f017a0a&width=800&quality=75" alt="Adonisa in a houndstooth jacket and white sunglasses" loading="lazy"><p>Adonisa, houndstooth and white sunglasses</p></div>
+        <div class="slide"><img src="https://fra.cloud.appwrite.io/v1/storage/buckets/adonisa-media/files/fmy4qau0q4c3k2g2l1q221d5t5l2p/preview?project=6b2fd8f700288f017a0a&width=700&quality=75" alt="Adonisa in an orange headwrap" loading="lazy"><p>Adonisa, golden glow and orange headwrap</p></div>
+        <div class="slide"><img src="https://fra.cloud.appwrite.io/v1/storage/buckets/adonisa-media/files/fmy4qbieu3f5p6e513b0k2p0k6842/preview?project=6b2fd8f700288f017a0a&width=700&quality=75" alt="Adonisa leaning on a stool, in black and white" loading="lazy"><p>Adonisa, calm and sure, in black and white</p></div>
+        <div class="slide"><img src="https://fra.cloud.appwrite.io/v1/storage/buckets/adonisa-media/files/fmy4qaks56w1m4w5t3f6d0q1r671i/preview?project=6b2fd8f700288f017a0a&width=700&quality=75" alt="Adonisa seated in a studio, navy outfit" loading="lazy"><p>Adonisa, quiet and confident in the studio</p></div>
+        <div class="slide"><img src="https://fra.cloud.appwrite.io/v1/storage/buckets/adonisa-media/files/fmy4qahm5102a1q5d4i055405384f/preview?project=6b2fd8f700288f017a0a&width=700&quality=75" alt="Adonisa in a blue dress in the street" loading="lazy"><p>Adonisa, in a blue dress on the street</p></div>
+        <div class="slide"><img class="bw-bloom" id="bw-photo" src="https://fra.cloud.appwrite.io/v1/storage/buckets/adonisa-media/files/fmy4qa9cv192i5y501l353n1v5339/preview?project=6b2fd8f700288f017a0a&width=700&quality=75" alt="Adonisa laughing, in black and white" loading="lazy"><p>Adonisa, laughing hard. Tap the photo to see it in colour.</p></div>
+      </div>
+      <div class="gallery-nav">
+        <button class="arrow-btn" id="prev-btn" type="button" aria-label="Previous photo">&#8249;</button>
+        <div class="dots" id="dots"></div>
+        <button class="arrow-btn" id="next-btn" type="button" aria-label="Next photo">&#8250;</button>
+      </div>
     </div>
-    <div class="video-card">
-      <video src="videos/VID-20250811-WA0006.mp4" controls preload="metadata" muted playsinline></video>
-      <p>Tochi</p>
-    </div>
-    <div class="video-card">
-      <video src="videos/VID-20251218-WA0018.mp4" controls preload="metadata" muted playsinline></video>
-      <p>Behind the scenes</p>
-    </div>
-    <div class="video-card">
-      <video src="videos/VID-20260118-WA0004.mp4" controls preload="metadata" muted playsinline></video>
-      <p>On stage</p>
-    </div>
-    <div class="video-card">
-      <video src="videos/VID-20260814-WA0008.mp4" controls preload="metadata" muted playsinline></video>
-      <p>A sweet moment</p>
-    </div>
+    <div class="video-card feature"><video src="videos/VID-20251218-WA0018.mp4" controls preload="metadata" playsinline muted data-poster="4" data-start="2"></video><p>The studio shoot, green dress and petals on the floor</p></div>
+<div class="video-card "><video src="https://fra.cloud.appwrite.io/v1/storage/buckets/adonisa-media/files/fmy4qdckj4h004h6h4p0r2o020d67/view?project=6b2fd8f700288f017a0a" controls preload="metadata" playsinline data-poster="11" data-start="0" ></video><p>Catwalk in orange, between two buses</p></div><div class="video-card "><video src="https://fra.cloud.appwrite.io/v1/storage/buckets/adonisa-media/files/fmy4qdik116034o3t3i2f053f211j/view?project=6b2fd8f700288f017a0a" controls preload="metadata" playsinline data-poster="7" data-start="0" ></video><p>Catwalk in a rust satin gown, in the plaza</p></div><div class="video-card "><video src="https://fra.cloud.appwrite.io/v1/storage/buckets/adonisa-media/files/fmy4qdf7a5x0q212m1e1v4s2y2c62/view?project=6b2fd8f700288f017a0a" controls preload="metadata" playsinline data-poster="7" data-start="0" ></video><p>Catwalk in black and white, cape spread wide</p></div>
+  </section>
+
+  <section id="friends" class="fade">
+    <h2>With friends</h2>
+    <div class="rule"></div>
+    <p>Some days are made by the people beside you, waving, cheering, and walking the road with you.</p>
+    <figure><img class="photo land" src="https://fra.cloud.appwrite.io/v1/storage/buckets/adonisa-media/files/fmy4qaxgx5f640s64045s4o45105z/preview?project=6b2fd8f700288f017a0a&width=800&quality=75" alt="A group of friends in front of a gate" loading="lazy"><figcaption>Friends, together outside</figcaption></figure>
+<div class="video-card feature"><video src="https://fra.cloud.appwrite.io/v1/storage/buckets/adonisa-media/files/fmy4qdn5z4a6s5m394x2a0b3r3136/view?project=6b2fd8f700288f017a0a" controls preload="metadata" playsinline data-poster="17" data-start="0" muted></video><p>Some days begin here, friends waving, then the stage</p></div>
+    <p class="note">The clip is loud, so it starts muted. Tap for sound.</p>
+  </section>
+
+  <section id="jcf" class="fade">
+    <h2>JCF, second place</h2>
+    <div class="rule"></div>
+    <p><span class="badge">JCF, 2nd place</span></p>
+    <p>Adonisa walked the JCF stage in a pink and purple sequin gown, crown and sash, and came second.</p>
+<div class="video-card feature"><video src="https://fra.cloud.appwrite.io/v1/storage/buckets/adonisa-media/files/fmy4qcqrs1l6s10384l49374l5346/view?project=6b2fd8f700288f017a0a" controls preload="metadata" playsinline data-poster="2" data-start="0" ></video><p>JCF runway walk, purple gown, crown and sash</p></div><div class="video-card "><video src="https://fra.cloud.appwrite.io/v1/storage/buckets/adonisa-media/files/fmy4rsqxa2a1i4w6s0r3y3a2l5j2w/view?project=6b2fd8f700288f017a0a" controls preload="metadata" playsinline data-poster="8" data-start="0" ></video><p>JCF line up, Adonisa standing at the right</p></div><div class="video-card "><video src="https://fra.cloud.appwrite.io/v1/storage/buckets/adonisa-media/files/fmy4rshi21q3e5f4h636t430w5y2y/view?project=6b2fd8f700288f017a0a" controls preload="metadata" playsinline data-poster="6" data-start="0" ></video><p>JCF after the crowning, waving and dancing</p></div>
+  </section>
+
+  <section id="jos" class="fade">
+    <h2>Jos Award Festival, first place</h2>
+    <div class="rule"></div>
+    <p><span class="badge gold">Jos Award Festival, 1st place</span></p>
+    <p>At the Jos Award Festival, Adonisa took first place. This is her crowning moment.</p>
+    <figure><img class="photo land32" src="https://fra.cloud.appwrite.io/v1/storage/buckets/adonisa-media/files/fmy4q9y2k6q294e041e2m1u2u0c25/preview?project=6b2fd8f700288f017a0a&width=900&quality=75" alt="Adonisa waving in her red gown and crown at the Jos Award Festival" loading="lazy"><figcaption>Adonisa, crowned at the Jos Award Festival</figcaption></figure>
+    <figure><img class="photo tall916" src="https://fra.cloud.appwrite.io/v1/storage/buckets/adonisa-media/files/fmy4qb07e1d0n6a32443s476c453r/preview?project=6b2fd8f700288f017a0a&width=700&quality=75" alt="Adonisa seated in her red gown with a bouquet" loading="lazy"><figcaption>Adonisa, seated with her bouquet</figcaption></figure>
+<div class="video-card feature"><video src="https://fra.cloud.appwrite.io/v1/storage/buckets/adonisa-media/files/fmy4qc718334z2e12383p0507112u/view?project=6b2fd8f700288f017a0a" controls preload="metadata" playsinline data-poster="21" data-start="0" ></video><p>The crowning walk, red gown, crown, sash and bouquet</p></div><div class="video-card "><video src="https://fra.cloud.appwrite.io/v1/storage/buckets/adonisa-media/files/fmy4qc54q6a0b4l516d4513095l6m/view?project=6b2fd8f700288f017a0a" controls preload="metadata" playsinline data-poster="6" data-start="0" ></video><p>On stage in traditional dress, Contestant 8</p></div><div class="video-card "><video src="https://fra.cloud.appwrite.io/v1/storage/buckets/adonisa-media/files/fmy4qbjoz6j3e2v3l165x0q270c2o/view?project=6b2fd8f700288f017a0a" controls preload="metadata" playsinline data-poster="14" data-start="0" ></video><p>On stage with a microphone, in a black cape gown</p></div>
   </section>
 
   <section id="closing" class="fade">
     <h2>From John, with love</h2>
     <div class="rule"></div>
+    <figure><img class="photo tall" src="https://fra.cloud.appwrite.io/v1/storage/buckets/adonisa-media/files/fmy4qayu9230q703h1v254z0p3s1h/preview?project=6b2fd8f700288f017a0a&width=800&quality=75" alt="John beside Adonisa at her Jos Award crowning" loading="lazy"><figcaption>John beside Adonisa, at her Jos Award crowning</figcaption></figure>
     <div class="love-note">
-      <p>Happy birthday, Tochi. Thank you for the cakes, the words, the music, and for being you. I am proud of all you do, and I love watching you grow in each of your gifts.</p>
+      <p>Happy birthday, Adonisa. Thank you for the cakes, the words, the music, and for being you. I am proud of all you do, and I love watching you grow in each of your gifts.</p>
       <p>Today is yours. Eat cake, laugh a lot, and know that I am cheering for you, today and all year.</p>
       <p>John</p>
     </div>
@@ -532,15 +270,15 @@
   </section>
 
   <footer>
-    <p>Made for Tochi, with love</p>
-    <p><a href="diary.html">Your diary for the year is coming soon</a></p>
+    <p>Made for Adonisa, with love</p>
+    <p><a href="diary.html">Open your diary for the year</a></p>
   </footer>
 
 </div>
 
 <div id="lightbox" role="button" aria-label="Close photo">
   <div>
-    <img id="lightbox-img" src="images/20241027_105610.jpg" alt="Tochi">
+    <img id="lightbox-img" src="https://fra.cloud.appwrite.io/v1/storage/buckets/adonisa-media/files/fmy4qb285205406706j6o3321655q/preview?project=6b2fd8f700288f017a0a&width=900&quality=75" alt="Adonisa">
     <p>Tap anywhere to close</p>
   </div>
 </div>
@@ -549,9 +287,7 @@
   var candles = document.querySelectorAll(".candle");
   var wish = document.getElementById("wish");
   var sprinklesBox = document.getElementById("sprinkles");
-  var blown = 0;
   var sprinkleColours = ["#F7C8C8", "#E8A0A8", "#D9A441", "#1F3A5F"];
-
   function makeSprinkles() {
     sprinklesBox.innerHTML = "";
     for (var i = 0; i < 28; i++) {
@@ -563,28 +299,17 @@
       sprinklesBox.appendChild(s);
     }
   }
-
   function checkAllOut() {
     var out = document.querySelectorAll(".candle.out").length;
-    if (out === 5) {
-      wish.classList.add("show");
-      makeSprinkles();
-    }
+    if (out === 5) { wish.classList.add("show"); makeSprinkles(); }
   }
-
   candles.forEach(function (candle) {
     candle.addEventListener("click", function () {
-      if (!candle.classList.contains("out")) {
-        candle.classList.add("out");
-        checkAllOut();
-      }
+      if (!candle.classList.contains("out")) { candle.classList.add("out"); checkAllOut(); }
     });
   });
-
   document.getElementById("blow-all").addEventListener("click", function () {
-    candles.forEach(function (candle) {
-      candle.classList.add("out");
-    });
+    candles.forEach(function (candle) { candle.classList.add("out"); });
     checkAllOut();
   });
 
@@ -592,25 +317,25 @@
     entries.forEach(function (entry) {
       if (entry.isIntersecting) {
         entry.target.classList.add("visible");
+        if (entry.target.id === "start") {
+          document.getElementById("baby-frame").classList.add("developed");
+        }
         observer.unobserve(entry.target);
       }
     });
   }, { threshold: 0.12 });
-  document.querySelectorAll(".fade").forEach(function (el) {
-    observer.observe(el);
-  });
+  document.querySelectorAll(".fade").forEach(function (el) { observer.observe(el); });
 
   var lightbox = document.getElementById("lightbox");
   var lightboxImg = document.getElementById("lightbox-img");
-  document.querySelectorAll(".cake-grid button").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      lightboxImg.src = btn.getAttribute("data-full");
+  document.querySelectorAll("figure img, .slide img").forEach(function (im) {
+    im.addEventListener("click", function () {
+      if (im.id === "bw-photo") { im.classList.toggle("colour"); return; }
+      lightboxImg.src = im.src;
       lightbox.classList.add("open");
     });
   });
-  lightbox.addEventListener("click", function () {
-    lightbox.classList.remove("open");
-  });
+  lightbox.addEventListener("click", function () { lightbox.classList.remove("open"); });
 
   var track = document.getElementById("gallery-track");
   var dotsBox = document.getElementById("dots");
@@ -621,32 +346,22 @@
     dot.className = "dot" + (i === 0 ? " active" : "");
     dot.type = "button";
     dot.setAttribute("aria-label", "Go to photo " + (i + 1));
-    dot.addEventListener("click", function () {
-      goTo(i);
-    });
+    dot.addEventListener("click", function () { goTo(i); });
     dotsBox.appendChild(dot);
   });
   var dots = dotsBox.querySelectorAll(".dot");
   function goTo(i) {
     current = (i + slides.length) % slides.length;
     track.scrollTo({ left: current * track.clientWidth, behavior: "smooth" });
-    dots.forEach(function (d, j) {
-      d.classList.toggle("active", j === current);
-    });
+    dots.forEach(function (d, j) { d.classList.toggle("active", j === current); });
   }
-  document.getElementById("prev-btn").addEventListener("click", function () {
-    goTo(current - 1);
-  });
-  document.getElementById("next-btn").addEventListener("click", function () {
-    goTo(current + 1);
-  });
+  document.getElementById("prev-btn").addEventListener("click", function () { goTo(current - 1); });
+  document.getElementById("next-btn").addEventListener("click", function () { goTo(current + 1); });
   track.addEventListener("scroll", function () {
     var i = Math.round(track.scrollLeft / track.clientWidth);
     if (i !== current && i >= 0 && i < slides.length) {
       current = i;
-      dots.forEach(function (d, j) {
-        d.classList.toggle("active", j === current);
-      });
+      dots.forEach(function (d, j) { d.classList.toggle("active", j === current); });
     }
   });
 
@@ -661,12 +376,8 @@
   var musicNote = document.getElementById("music-note");
   document.querySelectorAll(".key").forEach(function (key) {
     key.addEventListener("click", function () {
-      if (!audioCtx) {
-        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      }
-      if (audioCtx.state === "suspended") {
-        audioCtx.resume();
-      }
+      if (!audioCtx) { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); }
+      if (audioCtx.state === "suspended") { audioCtx.resume(); }
       var freq = parseFloat(key.getAttribute("data-note"));
       var osc = audioCtx.createOscillator();
       var gain = audioCtx.createGain();
@@ -679,9 +390,7 @@
       osc.start();
       osc.stop(audioCtx.currentTime + 1.2);
       key.classList.add("playing");
-      setTimeout(function () {
-        key.classList.remove("playing");
-      }, 300);
+      setTimeout(function () { key.classList.remove("playing"); }, 300);
       var idx = parseInt(key.getAttribute("data-index"), 10);
       musicNote.textContent = johnNotes[idx];
     });
@@ -695,14 +404,29 @@
     for (var i = 0; i < 8; i++) {
       var heart = document.createElement("span");
       heart.className = "heart";
-      heart.textContent = "♥";
+      heart.textContent = "\u2665";
       heart.style.left = (20 + Math.random() * 60) + "%";
       heart.style.top = "10px";
       hugArea.appendChild(heart);
-      setTimeout(function (h) {
-        return function () { h.remove(); };
-      }(heart), 2100);
+      setTimeout(function (h) { return function () { h.remove(); }; }(heart), 2100);
     }
+  });
+
+  document.querySelectorAll("video").forEach(function (v) {
+    var posterT = parseFloat(v.getAttribute("data-poster") || "0");
+    var startT = parseFloat(v.getAttribute("data-start") || "0");
+    var posterSet = false;
+    v.addEventListener("loadedmetadata", function () {
+      if (!posterSet && posterT > 0 && posterT < v.duration) {
+        try { v.currentTime = posterT; posterSet = true; } catch (e) {}
+      }
+    });
+    v.addEventListener("play", function () {
+      if (posterSet && Math.abs(v.currentTime - posterT) < 1 && startT !== posterT) {
+        v.currentTime = startT;
+      }
+      posterSet = false;
+    });
   });
 </script>
 </body>
