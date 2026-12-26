@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Happy Birthday, Tochi</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #FFF8EE;
+    color: #5C3A2E;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 18px;
+    line-height: 1.6;
+  }
+  .page {
+    max-width: 480px;
+    margin: 0 auto;
+    background: #FFF8EE;
+    padding: 0 0 40px 0;
+    overflow: hidden;
+  }
+  section {
+    padding: 32px 20px;
+    margin: 0;
+  }
+  h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 44px;
+    line-height: 1.15;
+    margin: 12px 0 8px 0;
+    color: #5C3A2E;
+    text-align: center;
+  }
+  h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 30px;
+    line-height: 1.25;
+    margin: 0 0 12px 0;
+    color: #5C3A2E;
+    text-align: center;
+  }
+  .rule {
+    width: 56px;
+    height: 4px;
+    background: #1F3A5F;
+    border-radius: 4px;
+    margin: 0 auto 16px auto;
+  }
+  p { margin: 0 0 16px 0; text-align: center; }
+  .hero-sub {
+    font-size: 20px;
+    color: #5C3A2E;
+    text-align: center;
+  }
+  .hero-photo {
+    width: 100%;
+    border-radius: 20px;
+    border: 4px solid #F7C8C8;
+    display: block;
+    margin: 20px 0;
+  }
+  .cake-wrap {
+    text-align: center;
+    padding: 16px 0 8px 0;
+    position: relative;
+  }
+  .candles {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    height: 78px;
+    align-items: flex-end;
+  }
+  .candle {
+    background: none;
+    border: none;
+    padding: 8px 4px 0 4px;
+    cursor: pointer;
+    min-width: 44px;
+    min-height: 64px;
+  }
+  .flame {
+    width: 14px;
+    height: 20px;
+    margin: 0 auto 2px auto;
+    background: #D9A441;
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    animation: flicker 0.9s ease-in-out infinite alternate;
+  }
+  .candle.out .flame { display: none; }
+  .puff {
+    width: 16px;
+    height: 16px;
+    margin: 0 auto 2px auto;
+    background: #E8E0D5;
+    border-radius: 50%;
+    display: none;
+  }
+  .candle.out .puff { display: block; }
+  .stick {
+    width: 10px;
+    height: 42px;
+    margin: 0 auto;
+    background: #E8A0A8;
+    border-radius: 4px;
+  }
+  .cake-top {
+    width: 220px;
+    height: 44px;
+    margin: 0 auto;
+    background: #F7C8C8;
+    border-radius: 12px 12px 0 0;
+  }
+  .cake-mid {
+    width: 220px;
+    height: 44px;
+    margin: 0 auto;
+    background: #FFFDF7;
+    border-top: 4px solid #D9A441;
+    border-bottom: 4px solid #D9A441;
+  }
+  .cake-base {
+    width: 220px;
+    height: 44px;
+    margin: 0 auto;
+    background: #E8A0A8;
+    border-radius: 0 0 12px 12px;
+  }
+  .plate {
+    width: 260px;
+    height: 12px;
+    margin: 0 auto;
+    background: #1F3A5F;
+    border-radius: 50%;
+  }
+  .cake-hint {
+    font-size: 16px;
+    margin: 12px 0 0 0;
+  }
+  .big-btn {
+    display: block;
+    width: 100%;
+    min-height: 56px;
+    padding: 16px 20px;
+    margin: 20px 0 8px 0;
+    background: #D9A441;
+    color: #5C3A2E;
+    border: none;
+    border-radius: 999px;
+    font-size: 19px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .big-btn.rose {
+    background: #E8A0A8;
+  }
+  .wish {
+    display: none;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 24px;
+    text-align: center;
+    color: #1F3A5F;
+    margin: 16px 0 0 0;
+  }
+  .wish.show { display: block; }
+  .sprinkles {
+    position: relative;
+    height: 0;
+    overflow: visible;
+  }
+  .sprinkle {
+    position: absolute;
+    top: 0;
+    width: 8px;
+    height: 14px;
+    border-radius: 4px;
+    animation: fall 3s linear forwards;
+  }
+  .card {
+    background: #FFFDF7;
+    border: 2px solid #F7C8C8;
+    border-radius: 18px;
+    padding: 20px;
+    margin: 0 0 16px 0;
+  }
+  .cake-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .cake-grid button {
+    padding: 0;
+    border: 3px solid #F7C8C8;
+    border-radius: 16px;
+    overflow: hidden;
+    background: none;
+    cursor: pointer;
+    min-height: 140px;
+  }
+  .cake-grid img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    display: block;
+  }
+  .word-card {
+    background: #FFFDF7;
+    border: 2px solid #F7C8C8;
+    border-radius: 18px;
+    padding: 22px 18px;
+    margin: 0 0 14px 0;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 21px;
+    text-align: center;
+  }
+  .gallery {
+    position: relative;
+  }
+  .gallery-track {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    border-radius: 18px;
+    border: 4px solid #F7C8C8;
+    background: #FFFDF7;
+  }
+  .slide {
+    min-width: 100%;
+    scroll-snap-align: center;
+    text-align: center;
+    padding: 0 0 12px 0;
+  }
+  .slide img {
+    width: 100%;
+    height: 320px;
+    object-fit: cover;
+    display: block;
+  }
+  .slide p {
+    margin: 12px 0 0 0;
+    font-size: 17px;
+  }
+  .gallery-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 14px 0 0 0;
+  }
+  .arrow-btn {
+    min-width: 56px;
+    min-height: 56px;
+    border-radius: 50%;
+    border: none;
+    background: #E8A0A8;
+    color: #5C3A2E;
+    font-size: 26px;
+    cursor: pointer;
+  }
+  .dots {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: none;
+    background: #F7C8C8;
+    padding: 0;
+    cursor: pointer;
+  }
+  .dot.active { background: #1F3A5F; }
+  .keys {
+    display: flex;
+    gap: 8px;
+    margin: 18px 0;
+  }
+  .key {
+    flex: 1;
+    height: 130px;
+    background: #FFFDF7;
+    border: 2px solid #E8A0A8;
+    border-radius: 12px;
+    font-size: 26px;
+    font-weight: 700;
+    color: #5C3A2E;
+    cursor: pointer;
+    min-width: 48px;
+  }
+  .key.playing { background: #D9A441; }
+  .music-note {
+    min-height: 56px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 21px;
+    text-align: center;
+    color: #1F3A5F;
+  }
+  .video-card {
+    background: #FFFDF7;
+    border: 2px solid #F7C8C8;
+    border-radius: 18px;
+    padding: 12px;
+    margin: 0 0 18px 0;
+  }
+  .video-card video {
+    width: 100%;
+    border-radius: 12px;
+    display: block;
+    background: #5C3A2E;
+  }
+  .video-card p {
+    margin: 12px 0 4px 0;
+    font-size: 17px;
+  }
+  .love-note {
+    background: #FFFDF7;
+    border: 2px solid #F7C8C8;
+    border-radius: 18px;
+    padding: 22px 18px;
+    text-align: center;
+  }
+  .love-note p { text-align: center; }
+  .hug-area {
+    position: relative;
+    text-align: center;
+    padding: 8px 0 0 0;
+    min-height: 90px;
+  }
+  .heart {
+    position: absolute;
+    font-size: 28px;
+    color: #E8A0A8;
+    animation: floatUp 2s ease-out forwards;
+    pointer-events: none;
+  }
+  .hug-text {
+    display: none;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 22px;
+    color: #1F3A5F;
+    margin: 12px 0 0 0;
+  }
+  .hug-text.show { display: block; }
+  footer {
+    padding: 28px 20px 12px 20px;
+    text-align: center;
+    font-size: 16px;
+  }
+  footer a {
+    color: #1F3A5F;
+    font-weight: 700;
+  }
+  .fade {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .fade.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  #lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(92, 58, 46, 0.9);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 20;
+  }
+  #lightbox.open { display: flex; }
+  #lightbox img {
+    max-width: 100%;
+    max-height: 80vh;
+    border-radius: 16px;
+    border: 4px solid #FFF8EE;
+  }
+  #lightbox p {
+    color: #FFF8EE;
+    text-align: center;
+    margin: 12px 0 0 0;
+  }
+  @keyframes flicker {
+    from { transform: scale(1) rotate(-2deg); opacity: 1; }
+    to { transform: scale(1.15) rotate(2deg); opacity: 0.85; }
+  }
+  @keyframes fall {
+    from { transform: translateY(0) rotate(0deg); opacity: 1; }
+    to { transform: translateY(260px) rotate(240deg); opacity: 0; }
+  }
+  @keyframes floatUp {
+    from { transform: translateY(0) scale(1); opacity: 1; }
+    to { transform: translateY(-90px) scale(1.4); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <section id="hero">
+    <h1>Happy Birthday, Tochi</h1>
+    <div class="rule"></div>
+    <p class="hero-sub">A little gift, made just for you</p>
+    <img class="hero-photo" src="images/20241027_105610.jpg" alt="Tochi">
+    <div class="cake-wrap">
+      <div class="sprinkles" id="sprinkles"></div>
+      <div class="candles" id="candles">
+        <button class="candle" type="button" aria-label="Blow out candle 1"><span class="flame"></span><span class="puff"></span><span class="stick"></span></button>
+        <button class="candle" type="button" aria-label="Blow out candle 2"><span class="flame"></span><span class="puff"></span><span class="stick"></span></button>
+        <button class="candle" type="button" aria-label="Blow out candle 3"><span class="flame"></span><span class="puff"></span><span class="stick"></span></button>
+        <button class="candle" type="button" aria-label="Blow out candle 4"><span class="flame"></span><span class="puff"></span><span class="stick"></span></button>
+        <button class="candle" type="button" aria-label="Blow out candle 5"><span class="flame"></span><span class="puff"></span><span class="stick"></span></button>
+      </div>
+      <div class="cake-top"></div>
+      <div class="cake-mid"></div>
+      <div class="cake-base"></div>
+      <div class="plate"></div>
+      <p class="cake-hint">Tap a candle to blow it out</p>
+    </div>
+    <button class="big-btn" id="blow-all" type="button">Blow out the candles</button>
+    <p class="wish" id="wish">Your wish is sealed with love</p>
+  </section>
+
+  <section id="pastry" class="fade">
+    <h2>Made with love, flour and sugar</h2>
+    <div class="rule"></div>
+    <p>You turn flour and sugar into joy. Every cake you make carries your care, your patience, and your sweet touch. This part is for the pastry chef in you.</p>
+    <div class="cake-grid">
+      <button type="button" data-full="images/20241219_172110.jpg" aria-label="See photo larger"><img src="images/20241219_172110.jpg" alt="Tochi"></button>
+      <button type="button" data-full="images/20260111_175311.jpg" aria-label="See photo larger"><img src="images/20260111_175311.jpg" alt="A sweet moment"></button>
+      <button type="button" data-full="images/IMG-20250216-WA0037.jpg" aria-label="See photo larger"><img src="images/IMG-20250216-WA0037.jpg" alt="Tochi"></button>
+      <button type="button" data-full="images/IMG-20250407-WA0007.jpg" aria-label="See photo larger"><img src="images/IMG-20250407-WA0007.jpg" alt="A sweet moment"></button>
+    </div>
+    <p style="font-size:16px; margin-top:14px;">Tap a photo to see it larger. Tap it again to close.</p>
+  </section>
+
+  <section id="words" class="fade">
+    <h2>Words she carries</h2>
+    <div class="rule"></div>
+    <p>Four small lines, for your birthday.</p>
+    <div class="word-card fade">May this year taste as sweet as your cakes.</div>
+    <div class="word-card fade">May your words find the people who need them.</div>
+    <div class="word-card fade">May your music stay close, in every quiet hour.</div>
+    <div class="word-card fade">May you be loved as much as you love others.</div>
+  </section>
+
+  <section id="model" class="fade">
+    <h2>In front of the camera</h2>
+    <div class="rule"></div>
+    <p>Swipe or tap the arrows to look through the photos.</p>
+    <div class="gallery">
+      <div class="gallery-track" id="gallery-track">
+        <div class="slide"><img src="images/7237f79126ca46a7ad92c1b0e4cc8bf9.jpg" alt="Tochi"><p>Tochi</p></div>
+        <div class="slide"><img src="images/IMG-20250407-WA0005(1).jpg" alt="A sweet moment"><p>A sweet moment</p></div>
+        <div class="slide"><img src="images/IMG-20250420-WA0036.jpg" alt="On stage"><p>On stage</p></div>
+        <div class="slide"><img src="images/IMG-20250730-WA0047.jpg" alt="Behind the scenes"><p>Behind the scenes</p></div>
+        <div class="slide"><img src="images/IMG-20251105-WA0029.jpg" alt="Tochi"><p>Tochi</p></div>
+        <div class="slide"><img src="images/IMG-20260508-WA0038.jpg" alt="A sweet moment"><p>A sweet moment</p></div>
+        <div class="slide"><img src="images/IMG-20261004-WA0001.jpg" alt="On stage"><p>On stage</p></div>
+        <div class="slide"><img src="images/IMG-20261106-WA0032.jpg" alt="Behind the scenes"><p>Behind the scenes</p></div>
+        <div class="slide"><img src="images/Screenshot_20240218-101240_WhatsApp.jpg" alt="Tochi"><p>Tochi</p></div>
+      </div>
+      <div class="gallery-nav">
+        <button class="arrow-btn" id="prev-btn" type="button" aria-label="Previous photo">&#8249;</button>
+        <div class="dots" id="dots"></div>
+        <button class="arrow-btn" id="next-btn" type="button" aria-label="Next photo">&#8250;</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="music" class="fade">
+    <h2>A little music</h2>
+    <div class="rule"></div>
+    <p>Tap a key to play a note.</p>
+    <div class="keys">
+      <button class="key" type="button" data-note="261.63" data-index="0">C</button>
+      <button class="key" type="button" data-note="293.66" data-index="1">D</button>
+      <button class="key" type="button" data-note="329.63" data-index="2">E</button>
+      <button class="key" type="button" data-note="392.00" data-index="3">G</button>
+      <button class="key" type="button" data-note="440.00" data-index="4">A</button>
+    </div>
+    <p class="music-note" id="music-note">Tap a key to hear a note from John.</p>
+  </section>
+
+  <section id="videos" class="fade">
+    <h2>Moments to watch</h2>
+    <div class="rule"></div>
+    <p>Tap a video to play it.</p>
+    <div class="video-card">
+      <video src="videos/VID-20250406-WA0022.mp4" controls preload="none" muted playsinline></video>
+      <p>A sweet moment</p>
+    </div>
+    <div class="video-card">
+      <video src="videos/VID-20250811-WA0006.mp4" controls preload="none" muted playsinline></video>
+      <p>Tochi</p>
+    </div>
+    <div class="video-card">
+      <video src="videos/VID-20251218-WA0018.mp4" controls preload="none" muted playsinline></video>
+      <p>Behind the scenes</p>
+    </div>
+    <div class="video-card">
+      <video src="videos/VID-20260118-WA0004.mp4" controls preload="none" muted playsinline></video>
+      <p>On stage</p>
+    </div>
+    <div class="video-card">
+      <video src="videos/VID-20260814-WA0008.mp4" controls preload="none" muted playsinline></video>
+      <p>A sweet moment</p>
+    </div>
+  </section>
+
+  <section id="closing" class="fade">
+    <h2>From John, with love</h2>
+    <div class="rule"></div>
+    <div class="love-note">
+      <p>Happy birthday, Tochi. Thank you for the cakes, the words, the music, and for being you. I am proud of all you do, and I love watching you grow in each of your gifts.</p>
+      <p>Today is yours. Eat cake, laugh a lot, and know that I am cheering for you, today and all year.</p>
+      <p>John</p>
+    </div>
+    <div class="hug-area" id="hug-area">
+      <button class="big-btn rose" id="hug-btn" type="button">Tap for a hug</button>
+      <p class="hug-text" id="hug-text">Sent with all my love</p>
+    </div>
+  </section>
+
+  <footer>
+    <p>Made for Tochi, with love</p>
+    <p><a href="diary.html">Your diary for the year is coming soon</a></p>
+  </footer>
+
+</div>
+
+<div id="lightbox" role="button" aria-label="Close photo">
+  <div>
+    <img id="lightbox-img" src="images/20241027_105610.jpg" alt="Tochi">
+    <p>Tap anywhere to close</p>
+  </div>
+</div>
+
+<script>
+  var candles = document.querySelectorAll(".candle");
+  var wish = document.getElementById("wish");
+  var sprinklesBox = document.getElementById("sprinkles");
+  var blown = 0;
+  var sprinkleColours = ["#F7C8C8", "#E8A0A8", "#D9A441", "#1F3A5F"];
+
+  function makeSprinkles() {
+    sprinklesBox.innerHTML = "";
+    for (var i = 0; i < 28; i++) {
+      var s = document.createElement("span");
+      s.className = "sprinkle";
+      s.style.left = (Math.random() * 100) + "%";
+      s.style.background = sprinkleColours[i % sprinkleColours.length];
+      s.style.animationDelay = (Math.random() * 0.8) + "s";
+      sprinklesBox.appendChild(s);
+    }
+  }
+
+  function checkAllOut() {
+    var out = document.querySelectorAll(".candle.out").length;
+    if (out === 5) {
+      wish.classList.add("show");
+      makeSprinkles();
+    }
+  }
+
+  candles.forEach(function (candle) {
+    candle.addEventListener("click", function () {
+      if (!candle.classList.contains("out")) {
+        candle.classList.add("out");
+        checkAllOut();
+      }
+    });
+  });
+
+  document.getElementById("blow-all").addEventListener("click", function () {
+    candles.forEach(function (candle) {
+      candle.classList.add("out");
+    });
+    checkAllOut();
+  });
+
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll(".fade").forEach(function (el) {
+    observer.observe(el);
+  });
+
+  var lightbox = document.getElementById("lightbox");
+  var lightboxImg = document.getElementById("lightbox-img");
+  document.querySelectorAll(".cake-grid button").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      lightboxImg.src = btn.getAttribute("data-full");
+      lightbox.classList.add("open");
+    });
+  });
+  lightbox.addEventListener("click", function () {
+    lightbox.classList.remove("open");
+  });
+
+  var track = document.getElementById("gallery-track");
+  var dotsBox = document.getElementById("dots");
+  var slides = track.querySelectorAll(".slide");
+  var current = 0;
+  slides.forEach(function (slide, i) {
+    var dot = document.createElement("button");
+    dot.className = "dot" + (i === 0 ? " active" : "");
+    dot.type = "button";
+    dot.setAttribute("aria-label", "Go to photo " + (i + 1));
+    dot.addEventListener("click", function () {
+      goTo(i);
+    });
+    dotsBox.appendChild(dot);
+  });
+  var dots = dotsBox.querySelectorAll(".dot");
+  function goTo(i) {
+    current = (i + slides.length) % slides.length;
+    track.scrollTo({ left: current * track.clientWidth, behavior: "smooth" });
+    dots.forEach(function (d, j) {
+      d.classList.toggle("active", j === current);
+    });
+  }
+  document.getElementById("prev-btn").addEventListener("click", function () {
+    goTo(current - 1);
+  });
+  document.getElementById("next-btn").addEventListener("click", function () {
+    goTo(current + 1);
+  });
+  track.addEventListener("scroll", function () {
+    var i = Math.round(track.scrollLeft / track.clientWidth);
+    if (i !== current && i >= 0 && i < slides.length) {
+      current = i;
+      dots.forEach(function (d, j) {
+        d.classList.toggle("active", j === current);
+      });
+    }
+  });
+
+  var audioCtx = null;
+  var johnNotes = [
+    "You make ordinary days feel special.",
+    "Thank you for the cakes, the words, and you.",
+    "I am so proud of all you do.",
+    "Your laugh is my favourite sound.",
+    "Happy birthday, my love. Today is yours."
+  ];
+  var musicNote = document.getElementById("music-note");
+  document.querySelectorAll(".key").forEach(function (key) {
+    key.addEventListener("click", function () {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === "suspended") {
+        audioCtx.resume();
+      }
+      var freq = parseFloat(key.getAttribute("data-note"));
+      var osc = audioCtx.createOscillator();
+      var gain = audioCtx.createGain();
+      osc.type = "sine";
+      osc.frequency.value = freq;
+      gain.gain.setValueAtTime(0.22, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 1.2);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 1.2);
+      key.classList.add("playing");
+      setTimeout(function () {
+        key.classList.remove("playing");
+      }, 300);
+      var idx = parseInt(key.getAttribute("data-index"), 10);
+      musicNote.textContent = johnNotes[idx];
+    });
+  });
+
+  var hugBtn = document.getElementById("hug-btn");
+  var hugArea = document.getElementById("hug-area");
+  var hugText = document.getElementById("hug-text");
+  hugBtn.addEventListener("click", function () {
+    hugText.classList.add("show");
+    for (var i = 0; i < 8; i++) {
+      var heart = document.createElement("span");
+      heart.className = "heart";
+      heart.textContent = "♥";
+      heart.style.left = (20 + Math.random() * 60) + "%";
+      heart.style.top = "10px";
+      hugArea.appendChild(heart);
+      setTimeout(function (h) {
+        return function () { h.remove(); };
+      }(heart), 2100);
+    }
+  });
+</script>
+</body>
+</html>
